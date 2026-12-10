@@ -1,0 +1,11 @@
+@Blog.Api_HostAddress = http://localhost:5068
+
+GET {{Blog.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Blog.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
