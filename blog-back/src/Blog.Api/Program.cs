@@ -1,4 +1,13 @@
+using Blog.Infrastructure;
+using Blog.Infrastructure.Data;
+
 var builder = WebApplication.CreateBuilder(args);
+
+var connectionString = builder.Configuration.GetConnectionString("Default")
+    ?? throw new InvalidOperationException("ConnectionStrings");
+
+builder.Services.AddInfrastructure(connectionString);
+builder.Services.AddHealthChecks().AddDbContextCheck<BlogDbContext>();
 
 // Add services to the container.
 
@@ -19,5 +28,6 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapHealthChecks("/health");
 
 app.Run();
