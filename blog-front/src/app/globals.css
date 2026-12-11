@@ -1,49 +1,146 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Superfícies */
+  --papel: #F4EFE6;
+  --cartao: #FBF8F2;
+  --afundado: #EBE4D8;
+  --borda: #DDD4C5;
+
+  /* Texto */
+  --tinta: #1B1A17;
+  --tinta-suave: #5E584E;
+  --legenda: #6F685C;
+
+  /* Destaque */
+  --terracota: #B83D0B;
+  --terracota-hover: #9A3208;
+  --terracota-fundo: #F8E6DA;
+
+  /* Semânticas */
+  --sucesso: #2F6B3A;
+  --atencao: #875400;
+  --erro: #A8261C;
+  --info: #2D4FA3;
+
+  /* Bloco de código: sempre escuro, nos dois temas */
+  --codigo-fundo: #25221E;
+  --codigo-texto: #EDE6DA;
+  --codigo-palavra: #F08A55;
+  --codigo-string: #B5C98A;
+  --codigo-numero: #E3B45C;
+  --codigo-funcao: #93ABEF;
+  --codigo-comentario: #8F877A;
+
+  /* Escala tipográfica (celular primeiro) */
+  --texto-titulo-post: 34px;
+  --texto-linha-fina: 19px;
+  --texto-h2: 26px;
+  --texto-h3: 19px;
+  --texto-corpo: 17px;
+  --texto-codigo: 14px;
+  --texto-legenda: 13px;
+  --texto-meta: 12px;
+
+  color-scheme: light;
 }
 
+/* Tema escuro: "papel à noite". Vale quando o sistema está no escuro... */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-tema="claro"]) {
+    --papel: #191714;
+    --cartao: #211E1A;
+    --afundado: #14120F;
+    --borda: #35312B;
+    --tinta: #EDE6DA;
+    --tinta-suave: #A39B8D;
+    --legenda: #8C8477;
+    --terracota: #F08A55;
+    --terracota-hover: #F5A273;
+    --terracota-fundo: #3A2418;
+    --sucesso: #8CC79A;
+    --atencao: #E3B45C;
+    --erro: #F08A7E;
+    --info: #93ABEF;
+    color-scheme: dark;
   }
 }
 
-html {
-  height: 100%;
+/* ...ou quando o leitor escolher o escuro no botão de tema (feature do Post) */
+:root[data-tema="escuro"] {
+  --papel: #191714;
+  --cartao: #211E1A;
+  --afundado: #14120F;
+  --borda: #35312B;
+  --tinta: #EDE6DA;
+  --tinta-suave: #A39B8D;
+  --legenda: #8C8477;
+  --terracota: #F08A55;
+  --terracota-hover: #F5A273;
+  --terracota-fundo: #3A2418;
+  --sucesso: #8CC79A;
+  --atencao: #E3B45C;
+  --erro: #F08A7E;
+  --info: #93ABEF;
+  color-scheme: dark;
+}
+
+/* Escala tipográfica no desktop */
+@media (min-width: 768px) {
+  :root {
+    --texto-titulo-post: 52px;
+    --texto-linha-fina: 23px;
+    --texto-h2: 32px;
+    --texto-h3: 22px;
+    --texto-corpo: 19px;
+    --texto-codigo: 15px;
+    --texto-legenda: 14px;
+    --texto-meta: 13px;
+  }
+}
+
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html,
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--fonte-texto), sans-serif;
+  font-size: var(--texto-corpo);
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+h1,
+h2 {
+  font-family: var(--fonte-titulo), serif;
+  font-weight: 700;
+}
+
+h3 {
+  font-family: var(--fonte-texto), sans-serif;
+  font-weight: 500;
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--fonte-codigo), monospace;
 }
 
 a {
-  color: inherit;
-  text-decoration: none;
+  color: var(--terracota);
+  text-underline-offset: 3px;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+a:hover {
+  color: var(--terracota-hover);
 }
