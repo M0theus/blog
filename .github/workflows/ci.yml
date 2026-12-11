@@ -1,0 +1,61 @@
+name: CI
+
+# Roda a cada pull request para a main e a cada merge na main
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  api:
+    name: API (.NET)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: blog-back
+
+    steps:
+      - name: Baixa o código
+        uses: actions/checkout@v6
+
+      - name: Instala o .NET 11
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Restaura os pacotes
+        run: dotnet restore blog.slnx
+
+      - name: Compila
+        run: dotnet build blog.slnx --no-restore -c Release
+
+      - name: Monta a imagem Docker
+        run: docker build -t blog-api .
+
+  front:
+    name: Front (Next.js)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: blog-front
+
+    steps:
+      - name: Baixa o código
+        uses: actions/checkout@v6
+
+      - name: Instala o Node 24
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: blog-front/package-lock.json
+
+      - name: Instala as dependências
+        run: npm ci
+
+      - name: Confere o código (ESLint)
+        run: npm run lint
+
+      - name: Build de produção
+        run: npm run build
