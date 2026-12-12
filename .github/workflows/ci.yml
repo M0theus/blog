@@ -1,6 +1,5 @@
 name: CI
 
-# Roda a cada pull request para a main e a cada merge na main
 on:
   pull_request:
     branches: [main]
@@ -59,3 +58,37 @@ jobs:
 
       - name: Build de produção
         run: npm run build
+
+  deploy-api:
+    name: Deploy da API
+   
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [api, front]
+    runs-on: ubuntu-latest
+   
+    concurrency: deploy-api
+    defaults:
+      run:
+        working-directory: blog-back
+
+    steps:
+      - name: Baixa o código
+        uses: actions/checkout@v6
+
+      - name: Instala o .NET 11
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Instala a ferramenta de migrations
+        run: dotnet tool install --global dotnet-ef
+
+      - name: Aplica as migrations na Neon
+        env:
+          ConnectionStrings__Default: ${{ secrets.NEON_CONNECTION_STRING }}
+        run: dotnet ef database update --project src/Blog.Infrastructure --startup-project src/Blog.Api
+
+      - name: Pede à Render para publicar a API
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: curl --fail --silent --show-error -X POST "$RENDER_DEPLOY_HOOK_URL"
