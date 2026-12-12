@@ -61,11 +61,11 @@ jobs:
 
   deploy-api:
     name: Deploy da API
-   
+    
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: [api, front]
     runs-on: ubuntu-latest
-   
+    
     concurrency: deploy-api
     defaults:
       run:
@@ -82,6 +82,9 @@ jobs:
 
       - name: Instala a ferramenta de migrations
         run: dotnet tool install --global dotnet-ef
+
+      - name: Restaura os pacotes
+        run: dotnet restore blog.slnx
 
       - name: Aplica as migrations na Neon
         env:
