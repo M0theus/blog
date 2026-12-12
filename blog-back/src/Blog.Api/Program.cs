@@ -1,5 +1,6 @@
 using Blog.Infrastructure;
 using Blog.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,7 +8,12 @@ var connectionString = builder.Configuration.GetConnectionString("Default")
     ?? throw new InvalidOperationException("ConnectionStrings");
 
 builder.Services.AddInfrastructure(connectionString);
-builder.Services.AddHealthChecks().AddDbContextCheck<BlogDbContext>();
+builder.Services.AddHealthChecks().AddDbContextCheck<BlogDbContext>(
+    customTestQuery: async (db, ct) =>
+    {
+        await db.Database.ExecuteSqlRawAsync("SELECT 1", ct);
+        return true;
+    });
 
 // Add services to the container.
 
