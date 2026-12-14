@@ -14,7 +14,12 @@ public class PostConfiguracao : IEntityTypeConfiguration<Post>
         builder.Property(p => p.Status).HasConversion<string>().HasMaxLength(20);
         builder.Property(p => p.CriadoEm).HasDefaultValueSql("now()");
 
+        builder.Property(p => p.TempoLeituraMin).HasComputedColumnSql(
+            @"greatest(1, round(array_length(regexp_split_to_array(btrim(conteudo, E' \n\r\t'), '\s+'), 1) / 200.0))::integer",
+            stored: true);
+
         builder.HasIndex(p => p.Slug).IsUnique();
+        builder.HasIndex(p => new { p.Status, p.PublicadoEm });
 
         // Índice parcial: só olha as linhas com destaque = true, então no máximo uma pode existir.
         builder.HasIndex(p => p.Destaque).IsUnique().HasFilter("destaque");

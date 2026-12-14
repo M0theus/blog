@@ -7,6 +7,9 @@ public static class PostEndpoints
 {
     public static IEndpointRouteBuilder MapPostEndpoints(this IEndpointRouteBuilder app)
     {
+        app.MapGet("/posts", async (int? limite, ListarPostsRecentes casoDeUso, CancellationToken ct) =>
+            Results.Ok(await casoDeUso.ExecutarAsync(limite, ct)));
+
         app.MapGet("/posts/{slug}", async (string slug, ObterPostPorSlug casoDeUso, CancellationToken ct) =>
         {
             var post = await casoDeUso.ExecutarAsync(slug, ct);

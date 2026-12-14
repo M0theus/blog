@@ -11,6 +11,8 @@ public class Post
 
     public required string Conteudo { get; set; }
 
+    public int TempoLeituraMin { get; private set; }
+
     public StatusPost Status { get; set; } = StatusPost.Rascunho;
 
     public bool Destaque { get; set; }
