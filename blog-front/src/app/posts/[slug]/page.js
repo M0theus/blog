@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import ConteudoDoPost from '@/components/post/ConteudoDoPost';
 import { obterPostPorSlug } from '@/services/posts';
 
 export const revalidate = 300;
@@ -40,7 +41,7 @@ export default async function PaginaDoPost({ params }) {
 
       <hr />
 
-      <div style={{ whiteSpace: 'pre-wrap' }}>{post.conteudo}</div>
+      <ConteudoDoPost markdown={post.conteudo} />
     </main>
   );
 }
