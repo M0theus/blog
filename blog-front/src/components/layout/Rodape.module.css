@@ -1,0 +1,36 @@
+.rodape {
+  border-top: 1px solid var(--borda);
+}
+
+.conteudo {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--legenda);
+}
+
+.redes {
+  display: flex;
+  gap: 20px;
+}
+
+.redes a {
+  color: var(--tinta-suave);
+}
+
+@media (min-width: 768px) {
+  .conteudo {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    padding: 32px 40px;
+  }
+
+  .redes {
+    margin-left: auto;
+  }
+}

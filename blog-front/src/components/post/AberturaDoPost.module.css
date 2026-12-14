@@ -1,0 +1,55 @@
+.abertura {
+  max-width: 820px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.meta {
+  margin: 0;
+  font-family: var(--fonte-codigo), monospace;
+  font-size: var(--texto-meta);
+  letter-spacing: 0.08em;
+  color: var(--terracota);
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--texto-titulo-post);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.linhaFina {
+  margin: 0;
+  font-family: var(--fonte-titulo), serif;
+  font-style: italic;
+  font-size: var(--texto-linha-fina);
+  line-height: 1.4;
+  color: var(--tinta-suave);
+}
+
+.autor {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--terracota-fundo);
+  color: var(--terracota);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.nomeDoAutor {
+  font-weight: 500;
+}

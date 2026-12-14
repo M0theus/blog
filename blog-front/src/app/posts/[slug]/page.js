@@ -1,19 +1,16 @@
 import { notFound } from 'next/navigation';
+import AberturaDoPost from '@/components/post/AberturaDoPost';
 import ConteudoDoPost from '@/components/post/ConteudoDoPost';
+import Sumario from '@/components/post/Sumario';
+import { extrairTitulos } from '@/lib/markdown/extrairTitulos';
 import { obterPostPorSlug } from '@/services/posts';
+import styles from './page.module.css';
 
 export const revalidate = 300;
 
 export async function generateStaticParams() {
   return [];
 }
-
-const formatoData = new Intl.DateTimeFormat('pt-BR', {
-  day: '2-digit',
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'America/Fortaleza',
-});
 
 export default async function PaginaDoPost({ params }) {
   const { slug } = await params;
@@ -23,25 +20,31 @@ export default async function PaginaDoPost({ params }) {
     notFound();
   }
 
-  const meta = [
-    post.temaPrincipal?.nome,
-    `${post.tempoLeituraMin} min`,
-    formatoData.format(new Date(post.publicadoEm)),
-  ].filter(Boolean);
+  const titulos = extrairTitulos(post.conteudo);
 
   return (
-    <main style={{ maxWidth: 720, margin: '0 auto', padding: '48px 20px' }}>
-      <p>{meta.join(' · ')}</p>
+    <main className={styles.pagina}>
+      <AberturaDoPost post={post} />
 
-      <h1>{post.titulo}</h1>
+      <div className={styles.corpo}>
+        {titulos.length > 0 && (
+          <aside className={styles.lateral}>
+            <Sumario titulos={titulos} />
+          </aside>
+        )}
 
-      <p>{post.linhaFina}</p>
+        <article className={styles.artigo}>
+          <ConteudoDoPost markdown={post.conteudo} />
 
-      <p>por {post.autor.nome}</p>
-
-      <hr />
-
-      <ConteudoDoPost markdown={post.conteudo} />
+          <ul className={styles.tags} aria-label="Temas">
+            {post.temas.map((tema) => (
+              <li key={tema.slug} className={styles.tag}>
+                #{tema.slug}
+              </li>
+            ))}
+          </ul>
+        </article>
+      </div>
     </main>
   );
 }
