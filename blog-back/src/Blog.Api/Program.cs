@@ -1,3 +1,5 @@
+using Blog.Api.Endpoints;
+using Blog.Application.Posts;
 using Blog.Infrastructure;
 using Blog.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
@@ -8,6 +10,7 @@ var connectionString = builder.Configuration.GetConnectionString("Default")
     ?? throw new InvalidOperationException("ConnectionStrings");
 
 builder.Services.AddInfrastructure(connectionString);
+builder.Services.AddScoped<ObterPostPorSlug>();
 builder.Services.AddHealthChecks().AddDbContextCheck<BlogDbContext>(
     customTestQuery: async (db, ct) =>
     {
@@ -34,6 +37,7 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapPostEndpoints();
 app.MapHealthChecks("/health");
 
 app.Run();
