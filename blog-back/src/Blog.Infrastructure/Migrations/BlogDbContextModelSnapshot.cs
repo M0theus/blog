@@ -16,7 +16,7 @@ partial class BlogDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261213164345_CriaEntidades";
+    public override string LastMigrationId => "20261214213708_ListaDePosts";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -105,6 +105,12 @@ partial class BlogDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("character varying(20)")
                     .HasColumnName("status");
 
+                b.Property<int>("TempoLeituraMin")
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("integer")
+                    .HasColumnName("tempo_leitura_min")
+                    .HasComputedColumnSql("greatest(1, round(array_length(regexp_split_to_array(btrim(conteudo, E' \\n\\r\\t'), '\\s+'), 1) / 200.0))::integer", true);
+
                 b.Property<string>("Titulo")
                     .IsRequired()
                     .HasMaxLength(200)
@@ -125,6 +131,9 @@ partial class BlogDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("Slug")
                     .IsUnique()
                     .HasDatabaseName("ix_posts_slug");
+
+                b.HasIndex("Status", "PublicadoEm")
+                    .HasDatabaseName("ix_posts_status_publicado_em");
 
                 b.ToTable("posts");
             });

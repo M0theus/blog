@@ -20,6 +20,7 @@ public static class DependencyInjection
                    .UseAsyncSeeding((contexto, _, ct) => DadosIniciais.AplicarAsync(contexto, ct)));
 
         services.AddScoped<IPostRepositorio, PostRepositorio>();
+        services.AddScoped<IListagemDePosts, ListagemDePosts>();
         services.AddScoped<ILeituraRepositorio, LeituraRepositorio>();
 
         return services;

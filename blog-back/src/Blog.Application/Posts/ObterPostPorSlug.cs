@@ -24,7 +24,7 @@ public class ObterPostPorSlug(IPostRepositorio repositorio)
             post.Slug,
             post.LinhaFina,
             post.Conteudo,
-            TempoDeLeitura.EmMinutos(post.Conteudo),
+            post.TempoLeituraMin,
             post.PublicadoEm ?? post.CriadoEm,
             new AutorResumoDto(post.Autor.Nome),
             principal is null ? null : ParaDto(principal),
