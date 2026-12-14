@@ -1,4 +1,5 @@
 import { Fraunces, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
+import { site } from '@/lib/site';
 import './globals.css';
 
 const fraunces = Fraunces({
@@ -21,6 +22,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata = {
+  metadataBase: new URL(site.url),
   title: 'DQL Tech',
   description: 'Um blog sobre construir software, uma consulta de cada vez. Escrito e mantido por Matheus Sales.',
 };

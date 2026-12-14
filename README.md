@@ -24,7 +24,92 @@ blog/
 
 ## Como rodar localmente
 
-Em construção. Esta seção será preenchida junto com o ambiente local, a API e o front.
+### Pré-requisitos
+
+| Ferramenta | Versão usada | Observação |
+| --- | --- | --- |
+| Git | 2.55 | |
+| .NET SDK | 11.0 | |
+| Node.js | 24 | O Next.js precisa da 20.9 ou mais nova |
+| PostgreSQL | 18 | No macOS, instalado pelo [Postgres.app](https://postgresapp.com/) |
+| dotnet-ef | 11 | `dotnet tool install --global dotnet-ef` |
+
+### Banco de dados
+
+Com o PostgreSQL ligado, abra o `psql postgres` e crie o usuário e o banco do projeto:
+
+```sql
+CREATE USER blog_app WITH PASSWORD '<sua-senha-local>';
+CREATE DATABASE blog OWNER blog_app;
+```
+
+Para conferir a conexão:
+
+```bash
+psql -h localhost -U blog_app -d blog
+```
+
+### API
+
+Dentro de `blog-back`:
+
+1. Guarde a connection string do banco local com o user-secrets (ela não vai para o repositório):
+
+   ```bash
+   cd src/Blog.Api
+   dotnet user-secrets set "ConnectionStrings:Default" "Host=localhost;Port=5432;Database=blog;Username=blog_app;Password=<sua-senha-local>"
+   cd ../..
+   ```
+
+2. Crie as tabelas e os dados iniciais (autor, temas e o primeiro post):
+
+   ```bash
+   dotnet ef database update --project src/Blog.Infrastructure --startup-project src/Blog.Api
+   ```
+
+3. Rode a API e confira:
+
+   ```bash
+   dotnet run --project src/Blog.Api
+   ```
+
+   - `GET /health` responde `Healthy` quando a API consegue falar com o banco.
+   - `GET /posts/como-o-dql-tech-vai-ao-ar-sozinho` devolve o primeiro post.
+
+4. Rode os testes:
+
+   ```bash
+   dotnet test blog.slnx
+   ```
+
+### Front
+
+Dentro de `blog-front`:
+
+1. Crie o `.env.local` a partir do exemplo e aponte o `API_URL` para a porta em que a API está rodando:
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+2. Instale as dependências e rode:
+
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+3. Abra `http://localhost:3000/posts/como-o-dql-tech-vai-ao-ar-sozinho`.
+
+## Deploy
+
+Tudo o que entra na `main` vai para o ar sozinho, pelo GitHub Actions (`.github/workflows/ci.yml`):
+
+1. **CI, em todo pull request:** compila a API, roda os testes, monta a imagem Docker e faz o build do front.
+2. **Depois do merge na `main`:** aplica as migrations e os dados iniciais na Neon e só então pede à Render para publicar a API nova.
+3. **Front:** a Vercel publica a cada merge e cria uma prévia para cada pull request.
+
+As páginas dos posts ficam em cache na Vercel por 5 minutos. Assim, o leitor quase nunca espera a API do plano gratuito acordar.
 
 ## Padrões do repositório
 

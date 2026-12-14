@@ -1,5 +1,6 @@
 export const site = {
   nome: 'DQL Tech',
+  url: 'https://dql-tech.vercel.app',
   autor: 'Matheus Sales',
   redes: [
     { nome: 'GitHub', url: 'https://github.com/M0theus' },
