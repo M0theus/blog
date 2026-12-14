@@ -1,0 +1,61 @@
+.pagina {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px 56px;
+}
+
+.corpo {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'lateral'
+    'artigo';
+  gap: 28px;
+}
+
+.lateral {
+  grid-area: lateral;
+}
+
+.artigo {
+  grid-area: artigo;
+  min-width: 0;
+}
+
+.artigo h2,
+.artigo h3 {
+  scroll-margin-top: 24px;
+}
+
+.tags {
+  margin: 40px 0 0;
+  padding: 28px 0 0;
+  border-top: 1px solid var(--borda);
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  font-family: var(--fonte-codigo), monospace;
+  font-size: 13px;
+  background: var(--terracota-fundo);
+  color: var(--terracota);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+@media (min-width: 1024px) {
+  .pagina {
+    padding: 72px 40px 96px;
+  }
+
+  .corpo {
+    margin-top: 56px;
+    grid-template-columns: minmax(0, 720px) 240px;
+    grid-template-areas: 'artigo lateral';
+    gap: 72px;
+  }
+}

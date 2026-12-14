@@ -1,0 +1,15 @@
+.logo {
+  font-family: var(--fonte-titulo), serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--tinta);
+}
+
+.pontoEVirgula {
+  color: var(--terracota);
+}

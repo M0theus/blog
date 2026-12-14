@@ -1,0 +1,65 @@
+.rotulo {
+  margin: 0;
+  font-family: var(--fonte-codigo), monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--legenda);
+}
+
+.lista {
+  margin: 12px 0 0;
+  padding: 0 0 0 14px;
+  list-style: none;
+  border-left: 1px solid var(--borda);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.lista a {
+  color: var(--tinta-suave);
+  text-decoration: none;
+}
+
+.lista a:hover {
+  color: var(--tinta);
+}
+
+.lista a.ativo {
+  color: var(--terracota);
+  font-weight: 500;
+}
+
+.subitem {
+  padding-left: 14px;
+}
+
+.celular {
+  padding: 12px 14px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: var(--cartao);
+}
+
+.celular summary {
+  min-height: 24px;
+  cursor: pointer;
+}
+
+.desktop {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .celular {
+    display: none;
+  }
+
+  .desktop {
+    display: block;
+    position: sticky;
+    top: 32px;
+  }
+}

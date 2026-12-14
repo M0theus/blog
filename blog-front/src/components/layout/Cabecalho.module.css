@@ -1,0 +1,35 @@
+.cabecalho {
+  border-bottom: 1px solid var(--borda);
+}
+
+.conteudo {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.navegacao {
+  margin-left: auto;
+  display: flex;
+  gap: 24px;
+  font-size: 15px;
+}
+
+.navegacao a {
+  color: var(--tinta-suave);
+  text-decoration: none;
+}
+
+.navegacao a:hover {
+  color: var(--tinta);
+}
+
+@media (min-width: 1024px) {
+  .conteudo {
+    padding: 18px 40px;
+  }
+}

@@ -1,5 +1,6 @@
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import rehypeSlug from 'rehype-slug';
 import rehypeHighlight from 'rehype-highlight';
 import rehypeCallouts from '@/lib/markdown/rehypeCallouts';
 import BlocoDeCodigo from './BlocoDeCodigo';
@@ -10,7 +11,7 @@ export default function ConteudoDoPost({ markdown }) {
     <div className={styles.conteudo}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeHighlight, rehypeCallouts]}
+        rehypePlugins={[rehypeSlug, rehypeHighlight, rehypeCallouts]}
         components={{ pre: BlocoDeCodigo }}
       >
         {markdown}
