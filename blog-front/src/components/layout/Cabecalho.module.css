@@ -9,13 +9,13 @@
   min-height: 72px;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 16px;
 }
 
 .navegacao {
   margin-left: auto;
   display: flex;
-  gap: 24px;
+  gap: 16px;
   font-size: 15px;
 }
 
@@ -31,5 +31,10 @@
 @media (min-width: 1024px) {
   .conteudo {
     padding: 18px 40px;
+    gap: 24px;
+  }
+
+  .navegacao {
+    gap: 24px;
   }
 }

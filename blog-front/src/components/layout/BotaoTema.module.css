@@ -1,0 +1,38 @@
+.botao {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.botao:hover {
+  background: var(--cartao);
+}
+
+.sol {
+  display: none;
+}
+
+:global(:root[data-tema='escuro']) .lua {
+  display: none;
+}
+
+:global(:root[data-tema='escuro']) .sol {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-tema='claro'])) .lua {
+    display: none;
+  }
+
+  :global(:root:not([data-tema='claro'])) .sol {
+    display: block;
+  }
+}
