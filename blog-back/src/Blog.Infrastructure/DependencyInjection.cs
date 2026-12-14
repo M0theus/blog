@@ -1,3 +1,4 @@
+using Blog.Application.Leituras;
 using Blog.Application.Posts;
 using Blog.Infrastructure.Data;
 using Blog.Infrastructure.Data.Seed;
@@ -19,6 +20,7 @@ public static class DependencyInjection
                    .UseAsyncSeeding((contexto, _, ct) => DadosIniciais.AplicarAsync(contexto, ct)));
 
         services.AddScoped<IPostRepositorio, PostRepositorio>();
+        services.AddScoped<ILeituraRepositorio, LeituraRepositorio>();
 
         return services;
     }

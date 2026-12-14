@@ -1,4 +1,5 @@
 using Blog.Api.Endpoints;
+using Blog.Application.Leituras;
 using Blog.Application.Posts;
 using Blog.Infrastructure;
 using Blog.Infrastructure.Data;
@@ -11,6 +12,7 @@ var connectionString = builder.Configuration.GetConnectionString("Default")
 
 builder.Services.AddInfrastructure(connectionString);
 builder.Services.AddScoped<ObterPostPorSlug>();
+builder.Services.AddScoped<RegistrarLeitura>();
 builder.Services.AddHealthChecks().AddDbContextCheck<BlogDbContext>(
     customTestQuery: async (db, ct) =>
     {

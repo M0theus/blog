@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import AberturaDoPost from '@/components/post/AberturaDoPost';
 import ConteudoDoPost from '@/components/post/ConteudoDoPost';
+import RegistroDeLeitura from '@/components/post/RegistroDeLeitura';
 import Sumario from '@/components/post/Sumario';
 import { extrairTitulos } from '@/lib/markdown/extrairTitulos';
 import { obterPostPorSlug } from '@/services/posts';
@@ -45,6 +46,8 @@ export default async function PaginaDoPost({ params }) {
           </ul>
         </article>
       </div>
+
+      <RegistroDeLeitura slug={post.slug} />
     </main>
   );
 }
