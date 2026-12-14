@@ -25,9 +25,25 @@ export const metadata = {
   description: 'Um blog sobre construir software, uma consulta de cada vez. Escrito e mantido por Matheus Sales.',
 };
 
+const scriptDoTema = `(function () {
+  try {
+    var tema = localStorage.getItem('tema');
+    if (tema === 'claro' || tema === 'escuro') {
+      document.documentElement.dataset.tema = tema;
+    }
+  } catch (e) {}
+})();`;
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="pt-BR" className={`${fraunces.variable} ${plexSans.variable} ${plexMono.variable}`}>
+    <html
+      lang="pt-BR"
+      className={`${fraunces.variable} ${plexSans.variable} ${plexMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: scriptDoTema }} />
+      </head>
       <body>{children}</body>
     </html>
   );
