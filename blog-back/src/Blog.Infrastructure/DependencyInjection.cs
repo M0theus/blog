@@ -1,5 +1,7 @@
+using Blog.Application.Posts;
 using Blog.Infrastructure.Data;
 using Blog.Infrastructure.Data.Seed;
+using Blog.Infrastructure.Repositorios;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -15,6 +17,8 @@ public static class DependencyInjection
                    // Dados iniciais: rodam junto com o "dotnet ef database update"
                    .UseSeeding((contexto, _) => DadosIniciais.Aplicar(contexto))
                    .UseAsyncSeeding((contexto, _, ct) => DadosIniciais.AplicarAsync(contexto, ct)));
+
+        services.AddScoped<IPostRepositorio, PostRepositorio>();
 
         return services;
     }
