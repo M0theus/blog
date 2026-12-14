@@ -1,0 +1,75 @@
+.bloco {
+  margin: 0 0 24px;
+  background: var(--codigo-fundo);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 12px;
+  border-bottom: 1px solid #35312B;
+  font-family: var(--fonte-codigo), monospace;
+  font-size: 12px;
+  color: #A39B8D;
+}
+
+.botao {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  background: transparent;
+  border: 1px solid #35312B;
+  border-radius: 6px;
+  color: var(--codigo-texto);
+  font-family: var(--fonte-texto), sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.botao:hover {
+  border-color: #5E584E;
+}
+
+.pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-size: var(--texto-codigo);
+  line-height: 1.6;
+  color: var(--codigo-texto);
+}
+
+.pre :global(.hljs-keyword),
+.pre :global(.hljs-built_in),
+.pre :global(.hljs-literal),
+.pre :global(.hljs-selector-tag) {
+  color: var(--codigo-palavra);
+}
+
+.pre :global(.hljs-string),
+.pre :global(.hljs-regexp) {
+  color: var(--codigo-string);
+}
+
+.pre :global(.hljs-number) {
+  color: var(--codigo-numero);
+}
+
+.pre :global(.hljs-title),
+.pre :global(.hljs-type),
+.pre :global(.hljs-attr),
+.pre :global(.hljs-attribute) {
+  color: var(--codigo-funcao);
+}
+
+.pre :global(.hljs-comment),
+.pre :global(.hljs-meta) {
+  color: var(--codigo-comentario);
+  font-style: italic;
+}
