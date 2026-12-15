@@ -1,6 +1,9 @@
 import { Fraunces, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
+import Cabecalho from '@/components/layout/Cabecalho';
+import Rodape from '@/components/layout/Rodape';
 import { site } from '@/lib/site';
 import './globals.css';
+import styles from './layout.module.css';
 
 const fraunces = Fraunces({
   subsets: ['latin'],
@@ -46,7 +49,13 @@ export default function RootLayout({ children }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: scriptDoTema }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <div className={styles.site}>
+          <Cabecalho />
+          <div className={styles.conteudo}>{children}</div>
+          <Rodape />
+        </div>
+      </body>
     </html>
   );
 }
