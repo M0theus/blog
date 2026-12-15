@@ -13,6 +13,7 @@ var connectionString = builder.Configuration.GetConnectionString("Default")
 builder.Services.AddInfrastructure(connectionString);
 builder.Services.AddScoped<ObterPostPorSlug>();
 builder.Services.AddScoped<ListarPostsRecentes>();
+builder.Services.AddScoped<ObterDestaque>();
 builder.Services.AddScoped<RegistrarLeitura>();
 builder.Services.AddHealthChecks().AddDbContextCheck<BlogDbContext>(
     customTestQuery: async (db, ct) =>
