@@ -1,16 +1,5 @@
+import { formatarDataCurta } from '@/lib/datas';
 import styles from './AberturaDoPost.module.css';
-
-function formatarData(iso) {
-  const partes = new Intl.DateTimeFormat('pt-BR', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'America/Fortaleza',
-  }).formatToParts(new Date(iso));
-
-  const parte = (tipo) => partes.find((p) => p.type === tipo)?.value ?? '';
-  return `${parte('day')} ${parte('month').replace('.', '')} ${parte('year')}`.toUpperCase();
-}
 
 function iniciais(nome) {
   const palavras = nome.trim().split(/\s+/);
@@ -25,7 +14,7 @@ export default function AberturaDoPost({ post }) {
       <p className={styles.meta}>
         {post.temaPrincipal && `${post.temaPrincipal.nome.toUpperCase()} · `}
         {post.tempoLeituraMin} MIN ·{' '}
-        <time dateTime={post.publicadoEm}>{formatarData(post.publicadoEm)}</time>
+        <time dateTime={post.publicadoEm}>{formatarDataCurta(post.publicadoEm)}</time>
       </p>
 
       <h1 className={styles.titulo}>{post.titulo}</h1>

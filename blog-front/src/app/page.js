@@ -1,48 +1,71 @@
+import CartaoDestaque from '@/components/home/CartaoDestaque';
+import ListaDePosts from '@/components/home/ListaDePosts';
+import TemasDoBlog from '@/components/home/TemasDoBlog';
+import { DURANTE_O_BUILD } from '@/lib/api';
+import { formatarMesAtual } from '@/lib/datas';
+import { obterDestaque, obterPostsRecentes } from '@/services/posts';
+import { obterTemas } from '@/services/temas';
 import styles from './page.module.css';
 
 export const revalidate = 300;
 
-async function consultarStatus() {
-  const inicio = Date.now();
+const POSTS_NA_LISTA = 6;
 
+async function carregarHome() {
   try {
-    const resposta = await fetch(`${process.env.API_URL}/health`, {
-      signal: AbortSignal.timeout(10000),
-      next: { revalidate: 300 },
-    });
-    const texto = await resposta.text();
+    const [destaque, recentes, temas] = await Promise.all([
+      obterDestaque(),
+      obterPostsRecentes(POSTS_NA_LISTA + 1),
+      obterTemas(),
+    ]);
 
-    return { noAr: resposta.ok && texto === 'Healthy', ms: Date.now() - inicio };
-  } catch {
-    return { noAr: false, ms: Date.now() - inicio };
+    const ultimos = recentes.filter((post) => post.slug !== destaque?.slug).slice(0, POSTS_NA_LISTA);
+
+    return { destaque, ultimos, temas };
+  } catch (erro) {
+    if (DURANTE_O_BUILD) return null;
+
+    throw erro;
   }
 }
 
-function emSegundos(ms) {
-  return (ms / 1000).toFixed(3).replace('.', ',');
-}
-
 export default async function Home() {
-  const status = await consultarStatus();
+  const dados = await carregarHome();
 
   return (
     <main className={styles.pagina}>
-      <p className={styles.meta}>EDIÇÃO 000 · EM CONSTRUÇÃO</p>
+      <div className={styles.topo}>
+        <section className={styles.abertura}>
+          <p className={styles.meta}>EDIÇÃO DE {formatarMesAtual()}</p>
+          <h1 className={styles.titulo}>Um blog sobre construir software, uma consulta de cada vez.</h1>
+          <p className={styles.linhaFina}>Back, front, DevOps e dados, escritos por Matheus Sales.</p>
+        </section>
 
-      <h1 className={styles.titulo}>Um blog sobre construir software, uma consulta de cada vez.</h1>
+        {dados && (
+          <aside className={styles.temas} aria-label="Temas">
+            <TemasDoBlog temas={dados.temas} />
+          </aside>
+        )}
+      </div>
 
-      <p className={styles.linhaFina}>
-        Back, front, DevOps e dados. Os primeiros posts estão a caminho.
-      </p>
+      {!dados && (
+        <p className={styles.aviso}>A API está acordando. Os posts aparecem aqui em alguns minutos.</p>
+      )}
 
-      <p className={styles.consulta}>
-        <span className={styles.palavraChave}>SELECT</span> status <span className={styles.palavraChave}>FROM</span> api;
-      </p>
-      <p className={styles.resultado}>
-        {status.noAr
-          ? `→ 1 linha retornada em ${emSegundos(status.ms)}s: API e banco no ar.`
-          : '→ A API está dormindo. Ela acorda em até um minuto; volte daqui a pouco.'}
-      </p>
+      {dados && !dados.destaque && <p className={styles.aviso}>Nenhum post publicado ainda.</p>}
+
+      {dados?.destaque && (
+        <>
+          <section className={styles.secao} aria-label="Edição da semana">
+            <CartaoDestaque post={dados.destaque} />
+          </section>
+
+          <section className={styles.secao}>
+            <h2 className={styles.tituloDaSecao}>Últimos posts</h2>
+            <ListaDePosts posts={dados.ultimos} vazio="Os próximos posts aparecem aqui." />
+          </section>
+        </>
+      )}
     </main>
   );
 }
