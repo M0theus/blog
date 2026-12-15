@@ -1,0 +1,97 @@
+.faixa {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.rotulo {
+  flex-shrink: 0;
+  margin-right: 4px;
+  font-family: var(--fonte-codigo), monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--legenda);
+}
+
+.pilula {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  background: var(--cartao);
+  font-family: var(--fonte-codigo), monospace;
+  font-size: 13px;
+}
+
+.numero {
+  color: var(--terracota);
+}
+
+.tabela {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .faixa {
+    display: none;
+  }
+
+  .tabela {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+.consulta {
+  margin: 0;
+  font-family: var(--fonte-codigo), monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--legenda);
+}
+
+.palavraChave {
+  color: var(--terracota);
+}
+
+.resultado {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: var(--cartao);
+  font-family: var(--fonte-codigo), monospace;
+  font-size: 14px;
+}
+
+.resultado th,
+.resultado td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--borda);
+  text-align: left;
+  font-weight: 400;
+}
+
+.resultado thead th {
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--legenda);
+}
+
+.resultado tbody tr:last-child th,
+.resultado tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.resultado .direita {
+  text-align: right;
+}

@@ -1,18 +1,13 @@
-export async function obterPostPorSlug(slug) {
-  const resposta = await fetch(`${process.env.API_URL}/posts/${encodeURIComponent(slug)}`, {
-    next: {
-      revalidate: 300,
-      tags: ['posts', `post:${slug}`],
-    },
-  });
+import { buscarNaApi } from '@/lib/api';
 
-  if (resposta.status === 404) {
-    return null;
-  }
+export function obterPostPorSlug(slug) {
+  return buscarNaApi(`/posts/${encodeURIComponent(slug)}`, { tags: ['posts', `post:${slug}`] });
+}
 
-  if (!resposta.ok) {
-    throw new Error(`A API respondeu ${resposta.status} ao buscar o post "${slug}".`);
-  }
+export function obterDestaque() {
+  return buscarNaApi('/posts/destaque', { tags: ['posts'] });
+}
 
-  return resposta.json();
+export async function obterPostsRecentes(limite) {
+  return (await buscarNaApi(`/posts?limite=${limite}`, { tags: ['posts'] })) ?? [];
 }
