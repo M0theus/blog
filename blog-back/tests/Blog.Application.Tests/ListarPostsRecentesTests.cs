@@ -61,5 +61,8 @@ public class ListarPostsRecentesTests
 
             return Task.FromResult(posts);
         }
+
+        public Task<PostResumoDto?> ObterDestaqueAsync(CancellationToken ct) =>
+            Task.FromResult<PostResumoDto?>(null);
     }
 }
