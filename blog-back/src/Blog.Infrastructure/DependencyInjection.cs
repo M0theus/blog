@@ -1,5 +1,6 @@
 using Blog.Application.Leituras;
 using Blog.Application.Posts;
+using Blog.Application.Temas;
 using Blog.Infrastructure.Data;
 using Blog.Infrastructure.Data.Seed;
 using Blog.Infrastructure.Repositorios;
@@ -21,6 +22,7 @@ public static class DependencyInjection
 
         services.AddScoped<IPostRepositorio, PostRepositorio>();
         services.AddScoped<IListagemDePosts, ListagemDePosts>();
+        services.AddScoped<IListagemDeTemas, ListagemDeTemas>();
         services.AddScoped<ILeituraRepositorio, LeituraRepositorio>();
 
         return services;
