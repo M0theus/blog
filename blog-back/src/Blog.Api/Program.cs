@@ -1,6 +1,7 @@
 using Blog.Api.Endpoints;
 using Blog.Application.Leituras;
 using Blog.Application.Posts;
+using Blog.Application.Temas;
 using Blog.Infrastructure;
 using Blog.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
@@ -15,6 +16,7 @@ builder.Services.AddScoped<ObterPostPorSlug>();
 builder.Services.AddScoped<ListarPostsRecentes>();
 builder.Services.AddScoped<ObterDestaque>();
 builder.Services.AddScoped<RegistrarLeitura>();
+builder.Services.AddScoped<ListarTemas>();
 builder.Services.AddHealthChecks().AddDbContextCheck<BlogDbContext>(
     customTestQuery: async (db, ct) =>
     {
@@ -42,6 +44,7 @@ app.UseAuthorization();
 
 app.MapControllers();
 app.MapPostEndpoints();
+app.MapTemaEndpoints();
 app.MapHealthChecks("/health");
 
 app.Run();
