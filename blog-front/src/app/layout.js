@@ -24,10 +24,27 @@ const plexMono = IBM_Plex_Mono({
   variable: '--fonte-codigo',
 });
 
+const descricao = 'Um blog sobre construir software, uma consulta de cada vez.';
+
 export const metadata = {
   metadataBase: new URL(site.url),
-  title: 'DQL Tech',
-  description: 'Um blog sobre construir software, uma consulta de cada vez. Escrito e mantido por Matheus Sales.',
+  title: {
+    default: `${site.nome} — Um blog sobre construir software`,
+    template: `%s · ${site.nome}`,
+  },
+  description: descricao,
+  openGraph: {
+    type: 'website',
+    locale: 'pt_BR',
+    siteName: site.nome,
+    title: site.nome,
+    description: descricao,
+  },
+  twitter: {
+    card: 'summary',
+    title: site.nome,
+    description: descricao,
+  },
 };
 
 const scriptDoTema = `(function () {
