@@ -23,7 +23,7 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    title: `${post.titulo} · ${site.nome}`,
+    title: post.titulo,
     description: post.linhaFina,
     alternates: {
       canonical: `/posts/${post.slug}`,

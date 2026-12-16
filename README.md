@@ -22,6 +22,17 @@ blog/
 └── blog-front/   site em Next.js
 ```
 
+## Rotas da API
+
+| Método | Rota | O que devolve |
+| --- | --- | --- |
+| `GET` | `/health` | `Healthy` quando a API consegue consultar o banco |
+| `GET` | `/posts?limite=10` | Os posts publicados mais recentes, em formato resumido (padrão 10, máximo 50) |
+| `GET` | `/posts/destaque` | A edição da semana: o post em destaque ou, sem destaque, o mais recente |
+| `GET` | `/posts/{slug}` | Um post publicado completo, com o texto em markdown. `404` para rascunho ou slug inexistente |
+| `POST` | `/posts/{slug}/leituras` | Registra uma leitura, sem nenhum dado do leitor. `204` ou `404` |
+| `GET` | `/temas` | Os temas com pelo menos um post publicado e a contagem de cada um |
+
 ## Como rodar localmente
 
 ### Pré-requisitos
