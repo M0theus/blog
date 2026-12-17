@@ -16,7 +16,8 @@ public static class DependencyInjection
     public static IServiceCollection AddInfrastructure(
         this IServiceCollection services,
         string connectionString,
-        ContaDoAutor contaDoAutor)
+        ContaDoAutor contaDoAutor,
+        ConfiguracaoJwt configuracaoJwt)
     {
         services.AddDbContext<BlogDbContext>(options =>
             options.UseNpgsql(connectionString)
@@ -29,8 +30,11 @@ public static class DependencyInjection
         services.AddScoped<IListagemDePosts, ListagemDePosts>();
         services.AddScoped<IListagemDeTemas, ListagemDeTemas>();
         services.AddScoped<ILeituraRepositorio, LeituraRepositorio>();
+        services.AddScoped<IUsuarioRepositorio, UsuarioRepositorio>();
 
+        services.AddSingleton(configuracaoJwt);
         services.AddSingleton<IHasherDeSenha, HasherDeSenha>();
+        services.AddSingleton<IGeradorDeToken, GeradorDeTokenJwt>();
 
         return services;
     }
