@@ -6,6 +6,8 @@ public class Usuario
 {
     public int Id { get; set; }
     public required string Nome { get; set; }
+    public string? Email { get; set; }
+    public string? SenhaHash { get; set; }
     public PapelUsuario Papel { get; set; } = PapelUsuario.Autor;
     public DateTime CriadoEm { get; set; }
 

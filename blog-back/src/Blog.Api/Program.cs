@@ -4,6 +4,7 @@ using Blog.Application.Posts;
 using Blog.Application.Temas;
 using Blog.Infrastructure;
 using Blog.Infrastructure.Data;
+using Blog.Infrastructure.Data.Seed;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,7 +12,11 @@ var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("Default")
     ?? throw new InvalidOperationException("ConnectionStrings");
 
-builder.Services.AddInfrastructure(connectionString);
+var contaDoAutor = new ContaDoAutor(
+    builder.Configuration["Autor:Email"],
+    builder.Configuration["Autor:Senha"]);
+
+builder.Services.AddInfrastructure(connectionString, contaDoAutor);
 builder.Services.AddScoped<ObterPostPorSlug>();
 builder.Services.AddScoped<ListarPostsRecentes>();
 builder.Services.AddScoped<ObterDestaque>();
