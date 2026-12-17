@@ -1,21 +1,54 @@
 using Blog.Domain.Entidades;
 using Blog.Domain.Enums;
+using Blog.Infrastructure.Seguranca;
 using Microsoft.EntityFrameworkCore;
 
 namespace Blog.Infrastructure.Data.Seed;
 
 public static class DadosIniciais
 {
-    public static void Aplicar(DbContext contexto) =>
-        AplicarAsync(contexto, CancellationToken.None).GetAwaiter().GetResult();
+    private const int TamanhoMinimoDaSenha = 12;
 
-    public static async Task AplicarAsync(DbContext contexto, CancellationToken ct)
+    public static void Aplicar(DbContext contexto, ContaDoAutor conta) =>
+        AplicarAsync(contexto, conta, CancellationToken.None).GetAwaiter().GetResult();
+
+    public static async Task AplicarAsync(DbContext contexto, ContaDoAutor conta, CancellationToken ct)
     {
         var db = (BlogDbContext)contexto;
 
         await SemearTemasAsync(db, ct);
         var autor = await SemearAutorAsync(db, ct);
+        await AtualizarContaDoAutorAsync(db, autor, conta, ct);
         await SemearPrimeiroPostAsync(db, autor, ct);
+    }
+
+    private static async Task AtualizarContaDoAutorAsync(BlogDbContext db, Usuario autor, ContaDoAutor conta, CancellationToken ct)
+    {
+        if (string.IsNullOrWhiteSpace(conta.Email) || string.IsNullOrWhiteSpace(conta.Senha))
+            return;
+
+        if (conta.Senha.Length < TamanhoMinimoDaSenha)
+            throw new InvalidOperationException(
+                $"A senha do autor (Autor:Senha) precisa ter pelo menos {TamanhoMinimoDaSenha} caracteres.");
+
+        var hasher = new HasherDeSenha();
+        var email = conta.Email.Trim().ToLowerInvariant();
+        var mudou = false;
+
+        if (autor.Email != email)
+        {
+            autor.Email = email;
+            mudou = true;
+        }
+
+        if (autor.SenhaHash is null || !hasher.Verificar(autor.SenhaHash, conta.Senha))
+        {
+            autor.SenhaHash = hasher.Gerar(conta.Senha);
+            mudou = true;
+        }
+
+        if (mudou)
+            await db.SaveChangesAsync(ct);
     }
 
     private static async Task SemearTemasAsync(BlogDbContext db, CancellationToken ct)

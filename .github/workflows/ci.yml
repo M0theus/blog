@@ -92,6 +92,8 @@ jobs:
       - name: Aplica as migrations na Neon
         env:
           ConnectionStrings__Default: ${{ secrets.NEON_CONNECTION_STRING }}
+          Autor__Email: ${{ secrets.AUTOR_EMAIL }}
+          Autor__Senha: ${{ secrets.AUTOR_SENHA }}
         run: dotnet ef database update --project src/Blog.Infrastructure --startup-project src/Blog.Api
 
       - name: Pede à Render para publicar a API
