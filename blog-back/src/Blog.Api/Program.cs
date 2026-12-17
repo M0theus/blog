@@ -1,10 +1,13 @@
 using Blog.Api.Endpoints;
+using Blog.Application.Autenticacao;
 using Blog.Application.Leituras;
 using Blog.Application.Posts;
 using Blog.Application.Temas;
 using Blog.Infrastructure;
 using Blog.Infrastructure.Data;
 using Blog.Infrastructure.Data.Seed;
+using Blog.Infrastructure.Seguranca;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,7 +19,13 @@ var contaDoAutor = new ContaDoAutor(
     builder.Configuration["Autor:Email"],
     builder.Configuration["Autor:Senha"]);
 
-builder.Services.AddInfrastructure(connectionString, contaDoAutor);
+var configuracaoJwt = builder.Configuration.GetSection("Jwt").Get<ConfiguracaoJwt>() ?? new ConfiguracaoJwt();
+
+if (!EF.IsDesignTime)
+    configuracaoJwt.Validar();
+
+builder.Services.AddInfrastructure(connectionString, contaDoAutor, configuracaoJwt);
+builder.Services.AddScoped<Entrar>();
 builder.Services.AddScoped<ObterPostPorSlug>();
 builder.Services.AddScoped<ListarPostsRecentes>();
 builder.Services.AddScoped<ObterDestaque>();
@@ -28,6 +37,17 @@ builder.Services.AddHealthChecks().AddDbContextCheck<BlogDbContext>(
         await db.Database.ExecuteSqlRawAsync("SELECT 1", ct);
         return true;
     });
+
+builder.Services.AddRateLimiter(opcoes =>
+{
+    opcoes.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    opcoes.AddFixedWindowLimiter(AutenticacaoEndpoints.LimiteDoLogin, janela =>
+    {
+        janela.PermitLimit = 5;
+        janela.Window = TimeSpan.FromMinutes(1);
+        janela.QueueLimit = 0;
+    });
+});
 
 // Add services to the container.
 
@@ -45,9 +65,12 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseRateLimiter();
+
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapAutenticacaoEndpoints();
 app.MapPostEndpoints();
 app.MapTemaEndpoints();
 app.MapHealthChecks("/health");
