@@ -1,0 +1,72 @@
+.pagina {
+  max-width: 380px;
+  margin: 64px auto;
+  padding: 0 20px;
+}
+
+.titulo {
+  font-family: var(--fonte-titulo), serif;
+  font-size: var(--texto-h2);
+  color: var(--tinta);
+  margin: 0 0 8px;
+}
+
+.linhaFina {
+  color: var(--tinta-suave);
+  margin: 0 0 32px;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--texto-legenda);
+  color: var(--tinta-suave);
+}
+
+.campo input {
+  font: inherit;
+  font-size: var(--texto-corpo);
+  color: var(--tinta);
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.campo input:focus-visible {
+  outline: 2px solid var(--terracota);
+  outline-offset: 1px;
+}
+
+.erro {
+  margin: 0;
+  color: var(--erro);
+  font-size: var(--texto-legenda);
+}
+
+.botao {
+  font: inherit;
+  font-weight: 600;
+  color: var(--papel);
+  background: var(--terracota);
+  border: none;
+  border-radius: 6px;
+  padding: 12px;
+  cursor: pointer;
+}
+
+.botao:hover {
+  background: var(--terracota-hover);
+}
+
+.botao:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
