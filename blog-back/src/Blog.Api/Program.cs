@@ -1,14 +1,18 @@
+using System.Text;
 using Blog.Api.Endpoints;
 using Blog.Application.Autenticacao;
 using Blog.Application.Leituras;
+using Blog.Application.Painel;
 using Blog.Application.Posts;
 using Blog.Application.Temas;
 using Blog.Infrastructure;
 using Blog.Infrastructure.Data;
 using Blog.Infrastructure.Data.Seed;
 using Blog.Infrastructure.Seguranca;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,6 +30,7 @@ if (!EF.IsDesignTime)
 
 builder.Services.AddInfrastructure(connectionString, contaDoAutor, configuracaoJwt);
 builder.Services.AddScoped<Entrar>();
+builder.Services.AddScoped<ListarPostsDoPainel>();
 builder.Services.AddScoped<ObterPostPorSlug>();
 builder.Services.AddScoped<ListarPostsRecentes>();
 builder.Services.AddScoped<ObterDestaque>();
@@ -37,6 +42,24 @@ builder.Services.AddHealthChecks().AddDbContextCheck<BlogDbContext>(
         await db.Database.ExecuteSqlRawAsync("SELECT 1", ct);
         return true;
     });
+
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(opcoes =>
+    {
+        opcoes.MapInboundClaims = false;
+        opcoes.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidIssuer = configuracaoJwt.Emissor,
+            ValidAudience = configuracaoJwt.Publico,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuracaoJwt.Chave)),
+            ValidAlgorithms = [SecurityAlgorithms.HmacSha256],
+            NameClaimType = "name",
+            RoleClaimType = "role",
+            ClockSkew = TimeSpan.FromMinutes(1),
+        };
+    });
+builder.Services.AddAuthorization();
 
 builder.Services.AddRateLimiter(opcoes =>
 {
@@ -67,12 +90,14 @@ app.UseHttpsRedirection();
 
 app.UseRateLimiter();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
 app.MapAutenticacaoEndpoints();
 app.MapPostEndpoints();
 app.MapTemaEndpoints();
+app.MapPainelEndpoints();
 app.MapHealthChecks("/health");
 
 app.Run();
