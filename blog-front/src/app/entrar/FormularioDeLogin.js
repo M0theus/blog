@@ -4,11 +4,13 @@ import { useActionState } from 'react';
 import { entrar } from './acoes';
 import estilos from './entrar.module.css';
 
-export default function FormularioDeLogin() {
+export default function FormularioDeLogin({ de }) {
   const [estado, acao, enviando] = useActionState(entrar, { erro: null, email: '' });
 
   return (
     <form action={acao} className={estilos.formulario} noValidate>
+      <input type="hidden" name="de" value={de ?? ''} />
+
       <label className={estilos.campo}>
         <span>E-mail</span>
         <input
