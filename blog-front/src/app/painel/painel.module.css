@@ -1,0 +1,59 @@
+.painel {
+  max-width: 960px;
+  margin: 32px auto 64px;
+  padding: 0 20px;
+}
+
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  margin-bottom: 32px;
+  background: var(--afundado);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  font-size: var(--texto-legenda);
+  color: var(--tinta-suave);
+}
+
+.barra strong {
+  color: var(--tinta);
+}
+
+.papel {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--terracota-fundo);
+  color: var(--terracota);
+  font-family: var(--fonte-codigo), monospace;
+  font-size: var(--texto-meta);
+}
+
+.sair {
+  font: inherit;
+  color: var(--tinta);
+  background: transparent;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.sair:hover {
+  border-color: var(--terracota);
+  color: var(--terracota);
+}
+
+.titulo {
+  font-family: var(--fonte-titulo), serif;
+  font-size: var(--texto-h2);
+  color: var(--tinta);
+  margin: 0 0 16px;
+}
+
+.vazio {
+  color: var(--tinta-suave);
+}

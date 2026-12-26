@@ -1,13 +1,14 @@
 'use server';
 
 import { redirect } from 'next/navigation';
-import { salvarSessao } from '@/lib/sessao';
+import { apagarSessao, destinoSeguro, salvarSessao } from '@/lib/sessao';
 
 const FALHOU = 'Não foi possível entrar agora. Tente de novo.';
 
 export async function entrar(_estadoAnterior, formData) {
   const email = String(formData.get('email') ?? '').trim();
   const senha = String(formData.get('senha') ?? '');
+  const destino = destinoSeguro(formData.get('de'));
 
   if (!email || !senha) {
     return { erro: 'Preencha o e-mail e a senha.', email };
@@ -55,5 +56,10 @@ export async function entrar(_estadoAnterior, formData) {
 
   await salvarSessao(sessao.token, sessao.expiraEm);
 
+  redirect(destino);
+}
+
+export async function sair() {
+  await apagarSessao();
   redirect('/');
 }
