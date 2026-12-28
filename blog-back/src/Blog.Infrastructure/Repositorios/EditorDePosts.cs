@@ -48,4 +48,10 @@ public class EditorDePosts(BlogDbContext db) : IEditorDePosts
 
         await transacao.CommitAsync(ct);
     }
+
+    public async Task RemoverAsync(Post post, CancellationToken ct)
+    {
+        db.Posts.Remove(post);
+        await db.SaveChangesAsync(ct);
+    }
 }

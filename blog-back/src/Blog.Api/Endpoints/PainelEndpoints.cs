@@ -73,6 +73,14 @@ public static class PainelEndpoints
             return Responder(await casoDeUso.ExecutarAsync(atual, id, ct));
         });
 
+        painel.MapDelete("/posts/{id:int}", async (int id, ClaimsPrincipal usuario, ExcluirPost casoDeUso, CancellationToken ct) =>
+        {
+            var atual = LerUsuario(usuario);
+            if (atual is null) return Results.Unauthorized();
+
+            return Responder(await casoDeUso.ExecutarAsync(atual, id, ct));
+        });
+
         painel.MapGet("/temas", async (IEditorDePosts editor, CancellationToken ct) =>
             Results.Ok(await editor.ListarTemasAsync(ct)));
 
