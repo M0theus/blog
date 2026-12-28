@@ -56,7 +56,7 @@ export default async function PaginaDoPainel({ searchParams }) {
         ))}
       </nav>
 
-      <TabelaDePosts posts={posts} mostrarAutor={mostrarAutor} />
+      <TabelaDePosts posts={posts} mostrarAutor={mostrarAutor} ehAdmin={mostrarAutor} />
     </section>
   );
 }
