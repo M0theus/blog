@@ -8,6 +8,8 @@ public record NovoPostDto(
 
 public record PostCriadoDto(int Id, string Slug);
 
+public record PostExcluidoDto(int Id, string Slug, bool EstavaPublicado);
+
 public record TemaDoEditorDto(int Id, string Nome, string Slug);
 
 public record PostParaEditarDto(

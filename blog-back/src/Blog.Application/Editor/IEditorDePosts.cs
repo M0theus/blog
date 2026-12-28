@@ -11,4 +11,5 @@ public interface IEditorDePosts
     Task<Post?> ObterAsync(int id, CancellationToken ct);
     Task SalvarAsync(CancellationToken ct);
     Task DestacarAsync(Post post, CancellationToken ct);
+    Task RemoverAsync(Post post, CancellationToken ct);
 }

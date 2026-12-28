@@ -38,6 +38,7 @@ builder.Services.AddScoped<SalvarPost>();
 builder.Services.AddScoped<PublicarPost>();
 builder.Services.AddScoped<DespublicarPost>();
 builder.Services.AddScoped<DestacarPost>();
+builder.Services.AddScoped<ExcluirPost>();
 builder.Services.AddScoped<ObterPostPorSlug>();
 builder.Services.AddScoped<ListarPostsRecentes>();
 builder.Services.AddScoped<ObterDestaque>();
