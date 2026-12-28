@@ -9,14 +9,19 @@ export const metadata = {
 };
 
 export default async function PaginaEntrar({ searchParams }) {
-  if (await lerSessao()) redirect('/painel');
+  const { de, expirou } = await searchParams;
 
-  const { de } = await searchParams;
+  if (!expirou && (await lerSessao())) redirect('/painel');
 
   return (
     <section className={estilos.pagina}>
       <h1 className={estilos.titulo}>Entrar</h1>
       <p className={estilos.linhaFina}>Área de quem escreve no DQL Tech.</p>
+      {expirou && (
+        <p className={estilos.erro} role="status">
+          Sua sessão expirou. Entre de novo.
+        </p>
+      )}
       <FormularioDeLogin de={typeof de === 'string' ? de : ''} />
     </section>
   );
