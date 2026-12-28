@@ -1,7 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { useActionState, useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useActionState, useEffect, useState, useTransition } from 'react';
+import ConfirmarExclusao from '@/components/painel/ConfirmarExclusao';
+import { despublicarPost, destacarPost, excluirPost } from '../../acoes';
 import PreviaDoPost from './PreviaDoPost';
 import estilos from '../../editor.module.css';
 
@@ -35,7 +38,7 @@ function formatarHora(iso) {
   }).format(new Date(iso));
 }
 
-export default function EditorDoPost({ postInicial, temas, salvar }) {
+export default function EditorDoPost({ postInicial, temas, salvar, ehAdmin }) {
   const [estado, acao, salvando] = useActionState(salvar, {
     post: postInicial,
     erros: {},
@@ -44,8 +47,13 @@ export default function EditorDoPost({ postInicial, temas, salvar }) {
   });
   const [campos, setCampos] = useState(() => camposDe(postInicial));
   const [aba, setAba] = useState('escrever');
+  const router = useRouter();
+  const [mudandoEstado, iniciar] = useTransition();
+  const [erroDaAcao, setErroDaAcao] = useState(null);
+  const [excluindo, setExcluindo] = useState(false);
 
-  const salvo = estado.post;
+  const salvo =
+    Date.parse(postInicial.atualizadoEm) > Date.parse(estado.post.atualizadoEm) ? postInicial : estado.post;
   const alterado = temAlteracoes(campos, salvo);
   const palavras = contarPalavras(campos.conteudo);
   const erros = estado.erros;
@@ -68,6 +76,18 @@ export default function EditorDoPost({ postInicial, temas, salvar }) {
       evento.preventDefault();
     }
   }
+
+  function executar(acao) {
+    setErroDaAcao(null);
+    iniciar(async () => {
+      const resultado = await acao(salvo.id);
+      if (resultado?.erro) setErroDaAcao(resultado.erro);
+      else router.refresh();
+    });
+  }
+
+  const publicado = salvo.status === 'Publicado';
+  const ocupado = salvando || mudandoEstado;
 
   const tema = temas.find((t) => t.id === Number(campos.temaPrincipalId));
 
@@ -175,11 +195,47 @@ export default function EditorDoPost({ postInicial, temas, salvar }) {
               </span>
             </div>
 
-            <button type="submit" className={estilos.botaoPrincipal} disabled={salvando || !alterado}>
+            <button type="submit" className={estilos.botaoPrincipal} disabled={ocupado || !alterado}>
               {salvando ? 'Salvando…' : 'Salvar'}
             </button>
 
+            {publicado ? (
+              <>
+                {ehAdmin && !salvo.destaque && (
+                  <button
+                    type="button"
+                    className={estilos.botaoDestacar}
+                    disabled={ocupado || alterado}
+                    onClick={() => executar(destacarPost)}
+                  >
+                    Destacar na Home
+                  </button>
+                )}
+                {salvo.destaque && <p className={estilos.emDestaque}>★ Este é o destaque da Home</p>}
+                <button
+                  type="button"
+                  className={estilos.botaoNeutro}
+                  disabled={ocupado || alterado}
+                  onClick={() => executar(despublicarPost)}
+                >
+                  Despublicar
+                </button>
+                {alterado && <p className={estilos.dica}>Salve antes de mudar o status.</p>}
+              </>
+            ) : (
+              <button
+                type="submit"
+                name="intencao"
+                value="publicar"
+                className={estilos.botaoPublicar}
+                disabled={ocupado}
+              >
+                {alterado ? 'Salvar e publicar' : 'Publicar'}
+              </button>
+            )}
+
             {estado.erroGeral && <p className={estilos.erroGeral} role="alert">{estado.erroGeral}</p>}
+            {erroDaAcao && !excluindo && <p className={estilos.erroGeral} role="alert">{erroDaAcao}</p>}
 
             <p className={estilos.dica}>
               {estado.salvoEm ? `Salvo hoje, às ${formatarHora(estado.salvoEm)}.` : 'Nenhuma alteração nesta visita.'}
@@ -222,8 +278,25 @@ export default function EditorDoPost({ postInicial, temas, salvar }) {
               </span>
             </div>
           </div>
+
+          <button type="button" className={estilos.botaoExcluir} disabled={ocupado} onClick={() => setExcluindo(true)}>
+            Excluir post
+          </button>
         </aside>
       </div>
+
+      {excluindo && (
+        <ConfirmarExclusao
+          post={salvo}
+          pendente={mudandoEstado}
+          erro={erroDaAcao}
+          aoCancelar={() => {
+            setExcluindo(false);
+            setErroDaAcao(null);
+          }}
+          aoConfirmar={() => executar(excluirPost)}
+        />
+      )}
     </form>
   );
 }

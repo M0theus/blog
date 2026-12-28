@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { formatarDataCurta } from '@/lib/datas';
+import AcoesDoPost from './AcoesDoPost';
 import estilos from './TabelaDePosts.module.css';
 
-export default function TabelaDePosts({ posts, mostrarAutor }) {
+export default function TabelaDePosts({ posts, mostrarAutor, ehAdmin }) {
   if (posts.length === 0) {
     return <p className={estilos.vazio}>Nenhum post aqui.</p>;
   }
@@ -16,6 +17,7 @@ export default function TabelaDePosts({ posts, mostrarAutor }) {
             <th scope="col">Status</th>
             {mostrarAutor && <th scope="col">Autor</th>}
             <th scope="col">Atualizado</th>
+            <th scope="col" className={estilos.colunaAcoes}>Ações</th>
           </tr>
         </thead>
         <tbody>
@@ -47,6 +49,9 @@ export default function TabelaDePosts({ posts, mostrarAutor }) {
               </td>
               {mostrarAutor && <td>{post.autor}</td>}
               <td className={estilos.data}>{formatarDataCurta(post.atualizadoEm)}</td>
+              <td>
+                <AcoesDoPost post={post} ehAdmin={ehAdmin} />
+              </td>
             </tr>
           ))}
         </tbody>
