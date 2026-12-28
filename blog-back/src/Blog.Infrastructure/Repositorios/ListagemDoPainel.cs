@@ -24,7 +24,8 @@ public class ListagemDoPainel(BlogDbContext db) : IListagemDoPainel
                 p.Destaque,
                 p.Autor.Nome,
                 p.CriadoEm,
-                p.PublicadoEm))
+                p.PublicadoEm,
+                p.AtualizadoEm))
             .ToListAsync(ct);
     }
 }

@@ -21,6 +21,8 @@ public class Post
 
     public DateTime? PublicadoEm { get; set; }
 
+    public DateTime AtualizadoEm { get; set; }
+
     public int AutorId { get; set; }
     public Usuario Autor { get; set; } = null!;
 
