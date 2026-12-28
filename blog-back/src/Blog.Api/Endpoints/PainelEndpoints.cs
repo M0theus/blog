@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using Blog.Application.Editor;
 using Blog.Application.Painel;
 using Blog.Domain.Enums;
 
@@ -17,6 +18,22 @@ public static class PainelEndpoints
 
             return Results.Ok(await casoDeUso.ExecutarAsync(atual, ct));
         });
+
+        painel.MapPost("/posts", async (NovoPostDto pedido, ClaimsPrincipal usuario, CriarRascunho casoDeUso, CancellationToken ct) =>
+        {
+            var atual = LerUsuario(usuario);
+            if (atual is null) return Results.Unauthorized();
+
+            var resultado = await casoDeUso.ExecutarAsync(atual.Id, pedido, ct);
+            if (!resultado.DeuCerto)
+                return Results.ValidationProblem(resultado.Erros.ToDictionary());
+
+            var criado = resultado.Valor!;
+            return Results.Created($"/painel/posts/{criado.Id}", criado);
+        });
+
+        painel.MapGet("/temas", async (IEditorDePosts editor, CancellationToken ct) =>
+            Results.Ok(await editor.ListarTemasAsync(ct)));
 
         return app;
     }

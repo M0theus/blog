@@ -1,4 +1,5 @@
 using Blog.Application.Autenticacao;
+using Blog.Application.Editor;
 using Blog.Application.Leituras;
 using Blog.Application.Painel;
 using Blog.Application.Posts;
@@ -33,6 +34,7 @@ public static class DependencyInjection
         services.AddScoped<ILeituraRepositorio, LeituraRepositorio>();
         services.AddScoped<IUsuarioRepositorio, UsuarioRepositorio>();
         services.AddScoped<IListagemDoPainel, ListagemDoPainel>();
+        services.AddScoped<IEditorDePosts, EditorDePosts>();
 
         services.AddSingleton(configuracaoJwt);
         services.AddSingleton<IHasherDeSenha, HasherDeSenha>();
