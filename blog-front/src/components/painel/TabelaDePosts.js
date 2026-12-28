@@ -4,7 +4,7 @@ import estilos from './TabelaDePosts.module.css';
 
 export default function TabelaDePosts({ posts, mostrarAutor }) {
   if (posts.length === 0) {
-    return <p className={estilos.vazio}>Nenhum post ainda.</p>;
+    return <p className={estilos.vazio}>Nenhum post aqui.</p>;
   }
 
   return (
@@ -22,12 +22,21 @@ export default function TabelaDePosts({ posts, mostrarAutor }) {
           {posts.map((post) => (
             <tr key={post.id}>
               <td>
-                {post.status === 'Publicado' ? (
-                  <Link href={`/posts/${post.slug}`}>{post.titulo}</Link>
-                ) : (
-                  post.titulo
-                )}
-                {post.destaque && <span className={estilos.destaque}>destaque</span>}
+                <Link href={`/painel/posts/${post.id}/editar`} className={estilos.tituloDoPost}>
+                  {post.titulo}
+                </Link>
+                {post.destaque && <span className={estilos.destaque}>★ destaque</span>}
+                <div className={estilos.slug}>
+                  /posts/{post.slug}
+                  {post.status === 'Publicado' && (
+                    <>
+                      {' · '}
+                      <Link href={`/posts/${post.slug}`} target="_blank">
+                        ver no site
+                      </Link>
+                    </>
+                  )}
+                </div>
               </td>
               <td>
                 <span

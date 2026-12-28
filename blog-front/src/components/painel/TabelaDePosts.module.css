@@ -73,3 +73,19 @@
 .vazio {
   color: var(--tinta-suave);
 }
+
+.tituloDoPost {
+  font-weight: 500;
+}
+
+.slug {
+  margin-top: 4px;
+  font-family: var(--fonte-codigo), monospace;
+  font-size: var(--texto-meta);
+  color: var(--legenda);
+}
+
+.slug a {
+  color: var(--legenda);
+  text-decoration: underline;
+}

@@ -92,15 +92,25 @@
   background: var(--terracota-hover);
 }
 
-.aviso {
-  margin: 0 0 24px;
-  padding: 12px 16px;
-  border: 1px solid var(--sucesso);
-  border-radius: 6px;
-  color: var(--sucesso);
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
   font-size: var(--texto-legenda);
 }
 
-.aviso code {
-  font-family: var(--fonte-codigo), monospace;
+.filtro,
+.filtroAtivo {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  color: var(--tinta-suave);
+  text-decoration: none;
+}
+
+.filtroAtivo {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--papel);
 }
