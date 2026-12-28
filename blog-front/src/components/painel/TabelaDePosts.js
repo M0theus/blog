@@ -15,7 +15,7 @@ export default function TabelaDePosts({ posts, mostrarAutor }) {
             <th scope="col">Título</th>
             <th scope="col">Status</th>
             {mostrarAutor && <th scope="col">Autor</th>}
-            <th scope="col">Data</th>
+            <th scope="col">Atualizado</th>
           </tr>
         </thead>
         <tbody>
@@ -37,9 +37,7 @@ export default function TabelaDePosts({ posts, mostrarAutor }) {
                 </span>
               </td>
               {mostrarAutor && <td>{post.autor}</td>}
-              <td className={estilos.data}>
-                {formatarDataCurta(post.publicadoEm ?? post.criadoEm)}
-              </td>
+              <td className={estilos.data}>{formatarDataCurta(post.atualizadoEm)}</td>
             </tr>
           ))}
         </tbody>
