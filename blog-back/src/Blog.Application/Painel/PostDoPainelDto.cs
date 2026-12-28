@@ -8,4 +8,5 @@ public record PostDoPainelDto(
     bool Destaque,
     string Autor,
     DateTime CriadoEm,
-    DateTime? PublicadoEm);
+    DateTime? PublicadoEm,
+    DateTime AtualizadoEm);

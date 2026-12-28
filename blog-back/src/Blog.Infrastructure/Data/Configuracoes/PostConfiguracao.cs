@@ -13,6 +13,7 @@ public class PostConfiguracao : IEntityTypeConfiguration<Post>
         builder.Property(p => p.LinhaFina).HasMaxLength(300);
         builder.Property(p => p.Status).HasConversion<string>().HasMaxLength(20);
         builder.Property(p => p.CriadoEm).HasDefaultValueSql("now()");
+        builder.Property(p => p.AtualizadoEm).HasDefaultValueSql("now()");
 
         builder.Property(p => p.TempoLeituraMin).HasComputedColumnSql(
             @"greatest(1, round(array_length(regexp_split_to_array(btrim(conteudo, E' \n\r\t'), '\s+'), 1) / 200.0))::integer",

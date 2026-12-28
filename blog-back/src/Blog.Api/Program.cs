@@ -33,6 +33,8 @@ builder.Services.AddInfrastructure(connectionString, contaDoAutor, configuracaoJ
 builder.Services.AddScoped<Entrar>();
 builder.Services.AddScoped<ListarPostsDoPainel>();
 builder.Services.AddScoped<CriarRascunho>();
+builder.Services.AddScoped<ObterPostParaEditar>();
+builder.Services.AddScoped<SalvarPost>();
 builder.Services.AddScoped<ObterPostPorSlug>();
 builder.Services.AddScoped<ListarPostsRecentes>();
 builder.Services.AddScoped<ObterDestaque>();

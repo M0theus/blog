@@ -32,6 +32,27 @@ public static class PainelEndpoints
             return Results.Created($"/painel/posts/{criado.Id}", criado);
         });
 
+        painel.MapGet("/posts/{id:int}", async (int id, ClaimsPrincipal usuario, ObterPostParaEditar casoDeUso, CancellationToken ct) =>
+        {
+            var atual = LerUsuario(usuario);
+            if (atual is null) return Results.Unauthorized();
+
+            var post = await casoDeUso.ExecutarAsync(atual, id, ct);
+            return post is null ? Results.NotFound() : Results.Ok(post);
+        });
+
+        painel.MapPut("/posts/{id:int}", async (int id, NovoPostDto pedido, ClaimsPrincipal usuario, SalvarPost casoDeUso, CancellationToken ct) =>
+        {
+            var atual = LerUsuario(usuario);
+            if (atual is null) return Results.Unauthorized();
+
+            var resultado = await casoDeUso.ExecutarAsync(atual, id, pedido, ct);
+            if (resultado.NaoEncontrado) return Results.NotFound();
+            if (!resultado.DeuCerto) return Results.ValidationProblem(resultado.Erros.ToDictionary());
+
+            return Results.Ok(resultado.Valor);
+        });
+
         painel.MapGet("/temas", async (IEditorDePosts editor, CancellationToken ct) =>
             Results.Ok(await editor.ListarTemasAsync(ct)));
 

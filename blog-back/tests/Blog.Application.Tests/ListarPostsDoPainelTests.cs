@@ -49,7 +49,8 @@ public class ListarPostsDoPainelTests
             IReadOnlyList<PostDoPainelDto> posts =
             [
                 new(2, "Rascunho novo", "rascunho-novo", "Rascunho", false, "Matheus Sales",
-                    new DateTime(2026, 12, 18, 12, 0, 0, DateTimeKind.Utc), null),
+                    new DateTime(2026, 12, 18, 12, 0, 0, DateTimeKind.Utc), null,
+                    new DateTime(2026, 12, 18, 12, 0, 0, DateTimeKind.Utc)),
             ];
             return Task.FromResult(posts);
         }

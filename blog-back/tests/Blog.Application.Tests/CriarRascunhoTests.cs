@@ -6,10 +6,8 @@ namespace Blog.Application.Tests;
 
 public class CriarRascunhoTests
 {
-    private const int TemaValido = 1;
-
     private static NovoPostDto PedidoValido(string titulo = "Docker do zero") =>
-        new(titulo, "Uma linha fina", TemaValido, "## Olá\n\nTexto do post.");
+        new(titulo, "Uma linha fina", EditorFalso.TemaValido, "## Olá\n\nTexto do post.");
 
     [Fact]
     public async Task Cria_como_rascunho_com_o_autor_do_token()
@@ -19,13 +17,14 @@ public class CriarRascunhoTests
         var resultado = await new CriarRascunho(editor).ExecutarAsync(7, PedidoValido(), CancellationToken.None);
 
         Assert.True(resultado.DeuCerto);
-        var post = Assert.Single(editor.Adicionados);
+        var post = Assert.Single(editor.Posts);
         Assert.Equal(7, post.AutorId);
         Assert.Equal(StatusPost.Rascunho, post.Status);
         Assert.False(post.Destaque);
         Assert.Null(post.PublicadoEm);
         Assert.Equal("docker-do-zero", resultado.Valor!.Slug);
         Assert.Equal(42, resultado.Valor.Id);
+        Assert.Equal(post.CriadoEm, post.AtualizadoEm);
     }
 
     [Fact]
@@ -35,8 +34,8 @@ public class CriarRascunhoTests
 
         await new CriarRascunho(editor).ExecutarAsync(1, PedidoValido(), CancellationToken.None);
 
-        var tema = Assert.Single(Assert.Single(editor.Adicionados).Temas);
-        Assert.Equal(TemaValido, tema.TemaId);
+        var tema = Assert.Single(Assert.Single(editor.Posts).Temas);
+        Assert.Equal(EditorFalso.TemaValido, tema.TemaId);
         Assert.True(tema.Principal);
     }
 
@@ -49,7 +48,7 @@ public class CriarRascunhoTests
         var resultado = await new CriarRascunho(editor).ExecutarAsync(1, pedido, CancellationToken.None);
 
         Assert.True(resultado.DeuCerto);
-        Assert.Equal(string.Empty, Assert.Single(editor.Adicionados).LinhaFina);
+        Assert.Equal(string.Empty, Assert.Single(editor.Posts).LinhaFina);
     }
 
     [Fact]
@@ -61,19 +60,19 @@ public class CriarRascunhoTests
 
         Assert.False(resultado.DeuCerto);
         Assert.True(resultado.Erros.ContainsKey("titulo"));
-        Assert.Empty(editor.Adicionados);
+        Assert.Empty(editor.Posts);
     }
 
     [Fact]
     public async Task Campos_grandes_demais_devolvem_erro_em_cada_campo()
     {
         var editor = new EditorFalso();
-        var pedido = new NovoPostDto(new string('t', 201), new string('l', 301), TemaValido, new string('c', 100_001));
+        var pedido = new NovoPostDto(new string('t', 201), new string('l', 301), EditorFalso.TemaValido, new string('c', 100_001));
 
         var resultado = await new CriarRascunho(editor).ExecutarAsync(1, pedido, CancellationToken.None);
 
         Assert.Equal(["conteudo", "linhaFina", "titulo"], resultado.Erros.Keys.Order());
-        Assert.Empty(editor.Adicionados);
+        Assert.Empty(editor.Posts);
     }
 
     [Fact]
@@ -116,26 +115,5 @@ public class CriarRascunhoTests
         var resultado = await new CriarRascunho(editor).ExecutarAsync(1, PedidoValido("Destaque"), CancellationToken.None);
 
         Assert.Equal("destaque-2", resultado.Valor!.Slug);
-    }
-
-    private class EditorFalso(params string[] slugsUsados) : IEditorDePosts
-    {
-        public List<Post> Adicionados { get; } = [];
-
-        public Task<bool> TemaExisteAsync(int temaId, CancellationToken ct) =>
-            Task.FromResult(temaId == TemaValido);
-
-        public Task<bool> SlugEmUsoAsync(string slug, CancellationToken ct) =>
-            Task.FromResult(slugsUsados.Contains(slug));
-
-        public Task AdicionarAsync(Post post, CancellationToken ct)
-        {
-            post.Id = 42;
-            Adicionados.Add(post);
-            return Task.CompletedTask;
-        }
-
-        public Task<IReadOnlyList<TemaDoEditorDto>> ListarTemasAsync(CancellationToken ct) =>
-            Task.FromResult<IReadOnlyList<TemaDoEditorDto>>([]);
     }
 }
