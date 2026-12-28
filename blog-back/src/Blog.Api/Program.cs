@@ -1,6 +1,7 @@
 using System.Text;
 using Blog.Api.Endpoints;
 using Blog.Application.Autenticacao;
+using Blog.Application.Editor;
 using Blog.Application.Leituras;
 using Blog.Application.Painel;
 using Blog.Application.Posts;
@@ -31,6 +32,7 @@ if (!EF.IsDesignTime)
 builder.Services.AddInfrastructure(connectionString, contaDoAutor, configuracaoJwt);
 builder.Services.AddScoped<Entrar>();
 builder.Services.AddScoped<ListarPostsDoPainel>();
+builder.Services.AddScoped<CriarRascunho>();
 builder.Services.AddScoped<ObterPostPorSlug>();
 builder.Services.AddScoped<ListarPostsRecentes>();
 builder.Services.AddScoped<ObterDestaque>();
