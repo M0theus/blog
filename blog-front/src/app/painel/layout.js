@@ -1,10 +1,11 @@
 import { redirect } from 'next/navigation';
 import { lerSessao } from '@/lib/sessao';
+import { site } from '@/lib/site';
 import BotaoSair from './BotaoSair';
 import estilos from './painel.module.css';
 
 export const metadata = {
-  title: 'Painel',
+  title: { default: 'Painel', template: `%s · ${site.nome}` },
   robots: { index: false, follow: false },
 };
 
