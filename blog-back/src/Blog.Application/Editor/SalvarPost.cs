@@ -1,5 +1,4 @@
 using Blog.Application.Painel;
-using Blog.Domain.Enums;
 
 namespace Blog.Application.Editor;
 
@@ -16,7 +15,7 @@ public class SalvarPost(IEditorDePosts editor)
         if (erros.Count > 0)
             return ResultadoDoEditor<PostParaEditarDto>.Falha(erros);
 
-        if (post.Status == StatusPost.Rascunho && campos.Titulo != post.Titulo)
+        if (post.PublicadoEm is null && campos.Titulo != post.Titulo)
             post.Slug = await RegrasDoPost.GerarSlugLivreAsync(campos.Titulo, editor, post.Id, ct);
 
         post.Titulo = campos.Titulo;

@@ -14,6 +14,8 @@ public class SalvarPostTests
         var editor = new EditorFalso();
         var post = EditorFalso.Rascunho(10, autorId: 7);
         post.Status = status;
+        if (status == StatusPost.Publicado)
+            post.PublicadoEm = DateTime.UtcNow.AddDays(-1);
         editor.Posts.Add(post);
         return (editor, post);
     }
@@ -86,6 +88,18 @@ public class SalvarPostTests
     public async Task Publicado_mantem_o_slug_mesmo_com_titulo_novo()
     {
         var (editor, post) = EditorCom(StatusPost.Publicado);
+
+        await new SalvarPost(editor).ExecutarAsync(Dono, 10, Pedido("Titulo novo"), CancellationToken.None);
+
+        Assert.Equal("Titulo novo", post.Titulo);
+        Assert.Equal("titulo-antigo", post.Slug);
+    }
+
+    [Fact]
+    public async Task Despublicado_mantem_o_slug_de_quando_foi_publicado()
+    {
+        var (editor, post) = EditorCom(StatusPost.Rascunho);
+        post.PublicadoEm = DateTime.UtcNow.AddDays(-3);
 
         await new SalvarPost(editor).ExecutarAsync(Dono, 10, Pedido("Titulo novo"), CancellationToken.None);
 

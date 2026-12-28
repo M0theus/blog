@@ -46,17 +46,46 @@ public static class PainelEndpoints
             var atual = LerUsuario(usuario);
             if (atual is null) return Results.Unauthorized();
 
-            var resultado = await casoDeUso.ExecutarAsync(atual, id, pedido, ct);
-            if (resultado.NaoEncontrado) return Results.NotFound();
-            if (!resultado.DeuCerto) return Results.ValidationProblem(resultado.Erros.ToDictionary());
+            return Responder(await casoDeUso.ExecutarAsync(atual, id, pedido, ct));
+        });
 
-            return Results.Ok(resultado.Valor);
+        painel.MapPost("/posts/{id:int}/publicar", async (int id, ClaimsPrincipal usuario, PublicarPost casoDeUso, CancellationToken ct) =>
+        {
+            var atual = LerUsuario(usuario);
+            if (atual is null) return Results.Unauthorized();
+
+            return Responder(await casoDeUso.ExecutarAsync(atual, id, ct));
+        });
+
+        painel.MapPost("/posts/{id:int}/despublicar", async (int id, ClaimsPrincipal usuario, DespublicarPost casoDeUso, CancellationToken ct) =>
+        {
+            var atual = LerUsuario(usuario);
+            if (atual is null) return Results.Unauthorized();
+
+            return Responder(await casoDeUso.ExecutarAsync(atual, id, ct));
+        });
+
+        painel.MapPost("/posts/{id:int}/destaque", async (int id, ClaimsPrincipal usuario, DestacarPost casoDeUso, CancellationToken ct) =>
+        {
+            var atual = LerUsuario(usuario);
+            if (atual is null) return Results.Unauthorized();
+
+            return Responder(await casoDeUso.ExecutarAsync(atual, id, ct));
         });
 
         painel.MapGet("/temas", async (IEditorDePosts editor, CancellationToken ct) =>
             Results.Ok(await editor.ListarTemasAsync(ct)));
 
         return app;
+    }
+
+    private static IResult Responder<T>(ResultadoDoEditor<T> resultado)
+    {
+        if (resultado.NaoEncontrado) return Results.NotFound();
+        if (resultado.Proibido) return Results.Forbid();
+        if (!resultado.DeuCerto) return Results.ValidationProblem(resultado.Erros.ToDictionary());
+
+        return Results.Ok(resultado.Valor);
     }
 
     private static UsuarioAtual? LerUsuario(ClaimsPrincipal usuario)

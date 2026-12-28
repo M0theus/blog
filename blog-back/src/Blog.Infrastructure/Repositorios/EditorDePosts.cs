@@ -33,4 +33,19 @@ public class EditorDePosts(BlogDbContext db) : IEditorDePosts
             .FirstOrDefaultAsync(p => p.Id == id, ct);
 
     public Task SalvarAsync(CancellationToken ct) => db.SaveChangesAsync(ct);
+
+    public async Task DestacarAsync(Post post, CancellationToken ct)
+    {
+        await using var transacao = await db.Database.BeginTransactionAsync(ct);
+
+        await db.Posts
+            .Where(p => p.Destaque && p.Id != post.Id)
+            .ExecuteUpdateAsync(s => s.SetProperty(p => p.Destaque, false), ct);
+
+        post.Destaque = true;
+        post.AtualizadoEm = DateTime.UtcNow;
+        await db.SaveChangesAsync(ct);
+
+        await transacao.CommitAsync(ct);
+    }
 }

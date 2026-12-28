@@ -10,4 +10,5 @@ public interface IEditorDePosts
     Task<IReadOnlyList<TemaDoEditorDto>> ListarTemasAsync(CancellationToken ct);
     Task<Post?> ObterAsync(int id, CancellationToken ct);
     Task SalvarAsync(CancellationToken ct);
+    Task DestacarAsync(Post post, CancellationToken ct);
 }
