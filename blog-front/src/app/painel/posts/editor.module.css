@@ -1,0 +1,165 @@
+.formularioEstreito {
+  max-width: 760px;
+}
+
+.voltar {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: var(--texto-legenda);
+  color: var(--tinta-suave);
+  text-decoration: none;
+}
+
+.voltar:hover {
+  color: var(--terracota);
+}
+
+.titulo {
+  font-family: var(--fonte-titulo), serif;
+  font-size: var(--texto-h2);
+  color: var(--tinta);
+  margin: 12px 0 4px;
+}
+
+.linhaFina {
+  color: var(--tinta-suave);
+  margin: 0 0 32px;
+}
+
+.rascunho {
+  color: var(--atencao);
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--texto-legenda);
+  color: var(--tinta-suave);
+}
+
+.campoEstreito {
+  max-width: 320px;
+}
+
+.rotulo {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.obrigatorio {
+  color: var(--erro);
+}
+
+.opcional {
+  margin-left: 4px;
+  color: var(--legenda);
+}
+
+.contador {
+  font-family: var(--fonte-codigo), monospace;
+  font-size: var(--texto-meta);
+  color: var(--legenda);
+}
+
+.entrada {
+  font: inherit;
+  font-size: var(--texto-corpo);
+  color: var(--tinta);
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+
+.entrada:focus-visible {
+  outline: 2px solid var(--terracota);
+  outline-offset: 1px;
+}
+
+.entrada[aria-invalid='true'] {
+  border-color: var(--erro);
+}
+
+.entradaTitulo {
+  font-family: var(--fonte-titulo), serif;
+  font-size: 20px;
+}
+
+.markdown {
+  font-family: var(--fonte-codigo), monospace;
+  font-size: var(--texto-codigo);
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.erro {
+  color: var(--erro);
+}
+
+.ajuda {
+  color: var(--legenda);
+}
+
+.erroGeral {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--erro);
+  color: var(--erro);
+  font-size: var(--texto-legenda);
+}
+
+.rodapeDoFormulario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--borda);
+}
+
+.botaoPrincipal {
+  font: inherit;
+  font-weight: 600;
+  color: var(--papel);
+  background: var(--terracota);
+  border: none;
+  border-radius: 6px;
+  padding: 12px 20px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.botaoPrincipal:hover {
+  background: var(--terracota-hover);
+}
+
+.botaoPrincipal:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.cancelar {
+  padding: 12px;
+  color: var(--tinta-suave);
+  text-decoration: none;
+}
+
+.cancelar:hover {
+  color: var(--terracota);
+}
+
+.dica {
+  margin-left: auto;
+  font-size: var(--texto-legenda);
+  color: var(--legenda);
+}
