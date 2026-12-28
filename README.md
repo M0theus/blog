@@ -1,6 +1,6 @@
 # DQL Tech
 
-Blog de computação e tecnologia, escrito e mantido por Matheus Sales.
+Blog de computação e tecnologia
 
 O nome vem do DQL (Data Query Language), a parte do SQL que faz consultas: no blog, o leitor **consulta** os posts por uma barra em formato SQL.
 
@@ -32,6 +32,30 @@ blog/
 | `GET` | `/posts/{slug}` | Um post publicado completo, com o texto em markdown. `404` para rascunho ou slug inexistente |
 | `POST` | `/posts/{slug}/leituras` | Registra uma leitura, sem nenhum dado do leitor. `204` ou `404` |
 | `GET` | `/temas` | Os temas com pelo menos um post publicado e a contagem de cada um |
+| `POST` | `/auth/login` | Recebe `email` e `senha`. `200` com o token JWT, `401` sem dizer o motivo, `429` acima de 5 tentativas por minuto |
+| `GET` | `/painel/posts` | **Exige token** (`Authorization: Bearer`). Todos os posts, rascunhos inclusive: o Admin vê os de todos, o Autor só os dele. `401` sem token válido |
+
+## Páginas do site
+
+| Página | Quem acessa | Cache |
+| --- | --- | --- |
+| `/` | Todos | 5 minutos (ISR) |
+| `/posts/{slug}` | Todos | 5 minutos (ISR) |
+| `/entrar` | Quem escreve no blog. Fora do Google (`noindex`) | Nenhum |
+| `/painel` | Só com sessão. Fora do Google (`noindex`) | Nenhum: cada pessoa vê uma lista diferente |
+
+## Autenticação
+
+```
+Navegador ──form──▶ Next.js (Server Action) ──POST /auth/login──▶ API
+Navegador ◀── cookie httpOnly "dql_sessao" ── Next.js ◀── JWT ── API
+```
+
+- O navegador nunca vê o token nem o endereço da API: quem conversa com a API é o servidor do Next.js (padrão BFF).
+- O cookie `dql_sessao` é `httpOnly` (o JavaScript da página não lê), `secure` em produção, `sameSite=lax` e vence junto com o token (8 horas).
+- O token é assinado com HMAC-SHA256. Leva o id, o nome e o papel do usuário, nunca o e-mail.
+- O `/painel` tem três barreiras: o `proxy.js` (sem cookie, vai para `/entrar`), o layout do painel (token vencido, vai para `/entrar`) e a API, a única que confere a assinatura.
+- As senhas são guardadas com hash (`PasswordHasher` do ASP.NET), nunca em texto.
 
 ## Como rodar localmente
 
@@ -69,8 +93,18 @@ Dentro de `blog-back`:
    ```bash
    cd src/Blog.Api
    dotnet user-secrets set "ConnectionStrings:Default" "Host=localhost;Port=5432;Database=blog;Username=blog_app;Password=<sua-senha-local>"
+   ```
+
+   Guarde também a conta do autor e a chave que assina os tokens:
+
+   ```bash
+   dotnet user-secrets set "Autor:Email" "<seu-email>"
+   dotnet user-secrets set "Autor:Senha" "<senha-com-12-ou-mais-caracteres>"
+   dotnet user-secrets set "Jwt:Chave" "$(openssl rand -base64 48)"
    cd ../..
    ```
+
+   Sem a `Jwt:Chave` (32 caracteres ou mais), a API não sobe.
 
 2. Crie as tabelas e os dados iniciais (autor, temas e o primeiro post):
 
@@ -111,6 +145,7 @@ Dentro de `blog-front`:
    ```
 
 3. Abra `http://localhost:3000/posts/como-o-dql-tech-vai-ao-ar-sozinho`.
+4. Para o painel, entre em `http://localhost:3000/entrar` com o e-mail e a senha do user-secrets.
 
 ## Deploy
 
@@ -119,6 +154,23 @@ Tudo o que entra na `main` vai para o ar sozinho, pelo GitHub Actions (`.github/
 1. **CI, em todo pull request:** compila a API, roda os testes, monta a imagem Docker e faz o build do front.
 2. **Depois do merge na `main`:** aplica as migrations e os dados iniciais na Neon e só então pede à Render para publicar a API nova.
 3. **Front:** a Vercel publica a cada merge e cria uma prévia para cada pull request.
+
+### Variáveis e segredos: qual fica em qual lugar
+
+Cada lugar só recebe o que usa. O deploy hook da Render não leva nenhum segredo: a API lê as variáveis do Environment da própria Render.
+
+| Segredo | Mac (user-secrets / `.env.local`) | GitHub Actions | Render | Vercel |
+| --- | --- | --- | --- | --- |
+| Connection string do banco | `ConnectionStrings:Default` | `NEON_CONNECTION_STRING` (migrations) | `ConnectionStrings__Default` | — |
+| E-mail do autor | `Autor:Email` | `AUTOR_EMAIL` (dados iniciais) | — | — |
+| Senha do autor | `Autor:Senha` | `AUTOR_SENHA` (dados iniciais) | — | — |
+| Chave do JWT | `Jwt:Chave` | — | `Jwt__Chave` | — |
+| Deploy hook | — | `RENDER_DEPLOY_HOOK_URL` | — | — |
+| Endereço da API | `API_URL` | — | — | `API_URL` |
+
+- No .NET, `:` (user-secrets) vira `__` (dois underlines) em variável de ambiente.
+- A senha do autor e a chave do JWT de produção são diferentes das locais.
+- Trocar a `Jwt__Chave` desloga todo mundo: os tokens antigos passam a ser recusados.
 
 As páginas dos posts ficam em cache na Vercel por 5 minutos. Assim, o leitor quase nunca espera a API do plano gratuito acordar.
 
