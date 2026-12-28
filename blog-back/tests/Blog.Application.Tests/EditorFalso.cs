@@ -12,6 +12,7 @@ public class EditorFalso : IEditorDePosts
     public List<string> SlugsUsados { get; } = [];
     public bool Salvou { get; private set; }
     public bool Destacou { get; private set; }
+    public bool Removeu { get; private set; }
 
     public EditorFalso(params string[] slugsUsados) => SlugsUsados.AddRange(slugsUsados);
 
@@ -49,6 +50,13 @@ public class EditorFalso : IEditorDePosts
 
         post.Destaque = true;
         Destacou = true;
+        return Task.CompletedTask;
+    }
+
+    public Task RemoverAsync(Post post, CancellationToken ct)
+    {
+        Posts.Remove(post);
+        Removeu = true;
         return Task.CompletedTask;
     }
 
