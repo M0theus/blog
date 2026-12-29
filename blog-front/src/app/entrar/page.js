@@ -16,7 +16,6 @@ export default async function PaginaEntrar({ searchParams }) {
   return (
     <section className={estilos.pagina}>
       <h1 className={estilos.titulo}>Entrar</h1>
-      <p className={estilos.linhaFina}>Área de quem escreve no DQL Tech.</p>
       {expirou && (
         <p className={estilos.erro} role="status">
           Sua sessão expirou. Entre de novo.
