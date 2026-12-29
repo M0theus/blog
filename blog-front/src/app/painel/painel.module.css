@@ -1,7 +1,13 @@
 .painel {
-  max-width: 960px;
+  max-width: 1200px;
   margin: 32px auto 64px;
   padding: 0 20px;
+}
+
+@media (min-width: 1024px) {
+  .painel {
+    padding: 0 40px;
+  }
 }
 
 .barra {
@@ -78,12 +84,13 @@
 .novoPost {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 40px;
   box-sizing: border-box;
-  padding: 12px 18px;
+  padding: 8px 16px;
   border-radius: 6px;
   background: var(--terracota);
   color: var(--papel);
+  font-size: var(--texto-legenda);
   font-weight: 600;
   text-decoration: none;
 }

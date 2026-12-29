@@ -72,12 +72,12 @@
 
 .entrada {
   font: inherit;
-  font-size: var(--texto-corpo);
+  font-size: var(--texto-legenda);
   color: var(--tinta);
   background: var(--cartao);
   border: 1px solid var(--borda);
   border-radius: 6px;
-  padding: 12px 14px;
+  padding: 10px 12px;
 }
 
 .entrada:focus-visible {
@@ -129,13 +129,14 @@
 
 .botaoPrincipal {
   font: inherit;
+  font-size: var(--texto-legenda);
   font-weight: 600;
   color: var(--papel);
   background: var(--terracota);
   border: none;
   border-radius: 6px;
-  padding: 12px 20px;
-  min-height: 44px;
+  padding: 8px 18px;
+  min-height: 40px;
   cursor: pointer;
 }
 
@@ -150,6 +151,7 @@
 
 .cancelar {
   padding: 12px;
+  font-size: var(--texto-legenda);
   color: var(--tinta-suave);
   text-decoration: none;
 }
@@ -228,6 +230,10 @@
   border: 1px solid var(--borda);
   border-radius: 6px;
   background: var(--cartao);
+}
+
+.cartao .dica {
+  margin: 0;
 }
 
 .linhaDoStatus {
@@ -362,8 +368,9 @@
 .botaoDestacar,
 .botaoNeutro {
   font: inherit;
+  font-size: var(--texto-legenda);
   font-weight: 600;
-  min-height: 44px;
+  min-height: 40px;
   border-radius: 6px;
   background: transparent;
   cursor: pointer;

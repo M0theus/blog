@@ -38,7 +38,7 @@ export default async function Home() {
         <section className={styles.abertura}>
           <p className={styles.meta}>EDIÇÃO DE {formatarMesAtual()}</p>
           <h1 className={styles.titulo}>Um blog sobre construir software, uma consulta de cada vez.</h1>
-          <p className={styles.linhaFina}>Back, front, DevOps e dados, escritos por Matheus Sales.</p>
+          <p className={styles.linhaFina}>Back, front, DevOps e dados.</p>
         </section>
 
         {dados && (
