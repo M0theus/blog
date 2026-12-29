@@ -1,6 +1,6 @@
 # DQL Tech
 
-Blog de computação e tecnologia
+Blog de computação e tecnologia.
 
 O nome vem do DQL (Data Query Language), a parte do SQL que faz consultas: no blog, o leitor **consulta** os posts por uma barra em formato SQL.
 
@@ -33,7 +33,22 @@ blog/
 | `POST` | `/posts/{slug}/leituras` | Registra uma leitura, sem nenhum dado do leitor. `204` ou `404` |
 | `GET` | `/temas` | Os temas com pelo menos um post publicado e a contagem de cada um |
 | `POST` | `/auth/login` | Recebe `email` e `senha`. `200` com o token JWT, `401` sem dizer o motivo, `429` acima de 5 tentativas por minuto |
-| `GET` | `/painel/posts` | **Exige token** (`Authorization: Bearer`). Todos os posts, rascunhos inclusive: o Admin vê os de todos, o Autor só os dele. `401` sem token válido |
+
+### Rotas do painel
+
+Todas **exigem token** (`Authorization: Bearer`): sem token válido, `401`. O Autor só enxerga e altera os próprios posts; o Admin, todos. Post de outra pessoa responde `404`, como se não existisse.
+
+| Método | Rota | O que faz |
+| --- | --- | --- |
+| `GET` | `/painel/posts` | Todos os posts, rascunhos inclusive, do mais recém-editado ao mais antigo |
+| `POST` | `/painel/posts` | Cria um post, sempre como rascunho. `201` com `id` e `slug`, ou `400` com os erros de cada campo |
+| `GET` | `/painel/posts/{id}` | O post completo para o editor |
+| `PUT` | `/painel/posts/{id}` | Salva título, linha fina, tema e texto. `200`, `400` ou `404` |
+| `POST` | `/painel/posts/{id}/publicar` | Coloca no ar. A data de publicação é gravada só na primeira vez |
+| `POST` | `/painel/posts/{id}/despublicar` | Volta a rascunho e tira o destaque |
+| `POST` | `/painel/posts/{id}/destaque` | Só Admin (`403` para Autor). Troca o destaque numa transação. Rascunho: `400` |
+| `DELETE` | `/painel/posts/{id}` | Apaga de vez, com as leituras. `200` com `id`, `slug` e `estavaPublicado` |
+| `GET` | `/painel/temas` | Todos os temas, inclusive sem posts, para o formulário |
 
 ## Páginas do site
 
@@ -43,6 +58,19 @@ blog/
 | `/posts/{slug}` | Todos | 5 minutos (ISR) |
 | `/entrar` | Quem escreve no blog. Fora do Google (`noindex`) | Nenhum |
 | `/painel` | Só com sessão. Fora do Google (`noindex`) | Nenhum: cada pessoa vê uma lista diferente |
+| `/painel/posts/novo` | Só com sessão | Nenhum |
+| `/painel/posts/{id}/editar` | Só com sessão, e só o dono ou o Admin | Nenhum |
+
+## Editor de posts
+
+- **Ciclo de vida:** todo post nasce **rascunho**. Publicar, despublicar e destacar são ações separadas de salvar (o botão "Salvar e publicar" faz as duas).
+- **Slug:** gerado do título, sem acento e pontuação (`Ação & Coração` → `acao-coracao`). Repetido ganha `-2`, `-3`. `destaque` é reservado. Acompanha o título enquanto o post **nunca foi publicado**; depois da primeira publicação fica **fixo para sempre**, para não quebrar links.
+- **Data de publicação:** gravada na primeira publicação. Despublicar e publicar de novo não muda a data.
+- **Destaque:** um só post por vez, garantido por um índice único parcial no PostgreSQL. Despublicar ou excluir o destaque faz a Home mostrar o post mais recente.
+- **Tempo de leitura:** calculado pela API, cerca de 200 palavras por minuto.
+- **Prévia:** usa os mesmos componentes da página pública, então mostra exatamente o que o leitor vai ver.
+- **Segurança do markdown:** o `react-markdown` ignora HTML escrito no texto, e o `rehype-sanitize` limpa o resultado de novo, na página pública e na prévia.
+- **Cache:** as páginas públicas ficam 5 minutos em cache, com a etiqueta `posts`. Publicar, despublicar, destacar, excluir ou salvar um post publicado chama `updateTag('posts')`, e o site mostra a mudança na hora.
 
 ## Autenticação
 
