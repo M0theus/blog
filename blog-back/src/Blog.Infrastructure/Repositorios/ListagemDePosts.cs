@@ -9,7 +9,7 @@ namespace Blog.Infrastructure.Repositorios;
 
 public class ListagemDePosts(BlogDbContext db) : IListagemDePosts
 {
-    private static readonly Expression<Func<Post, PostResumoDto>> ParaResumo = p => new PostResumoDto(
+    internal static readonly Expression<Func<Post, PostResumoDto>> ParaResumo = p => new PostResumoDto(
         p.Titulo,
         p.Slug,
         p.LinhaFina,
