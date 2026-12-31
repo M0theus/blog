@@ -1,0 +1,159 @@
+.pagina {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 56px 20px 80px;
+}
+
+.codigo {
+  margin: 0;
+  font-family: var(--fonte-codigo), monospace;
+  font-size: var(--texto-legenda);
+  color: var(--legenda);
+}
+
+.destaque {
+  color: var(--terracota);
+}
+
+.codigoErro {
+  color: var(--erro);
+}
+
+.titulo {
+  font-family: var(--fonte-titulo), serif;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1.1;
+  color: var(--tinta);
+  margin: 12px 0;
+}
+
+.texto {
+  margin: 0;
+  font-size: var(--texto-corpo);
+  line-height: 1.6;
+  color: var(--tinta-suave);
+}
+
+.busca {
+  margin: 24px 0 0;
+}
+
+.campo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 14px;
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  color: var(--tinta-suave);
+}
+
+.campo:focus-within {
+  border-color: var(--terracota);
+}
+
+.entrada {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 18px;
+  color: var(--tinta);
+}
+
+.somenteLeitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.rotulo {
+  margin: 48px 0 0;
+  font-family: var(--fonte-codigo), monospace;
+  font-size: var(--texto-meta);
+  letter-spacing: 0.08em;
+  color: var(--legenda);
+}
+
+.recentes {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--borda);
+}
+
+.recentes li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--borda);
+}
+
+.post {
+  font-family: var(--fonte-titulo), serif;
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.post:hover {
+  color: var(--terracota);
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.botaoPrincipal,
+.botaoSecundario {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 6px;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.botaoPrincipal {
+  margin-top: 28px;
+  border: none;
+  background: var(--terracota);
+  color: var(--papel);
+  font-weight: 500;
+}
+
+.botoes .botaoPrincipal {
+  margin-top: 0;
+}
+
+.botaoPrincipal:hover {
+  background: var(--terracota-hover);
+}
+
+.botaoSecundario {
+  border: 1px solid var(--borda);
+  background: transparent;
+  color: var(--tinta);
+}
+
+@media (min-width: 720px) {
+  .pagina {
+    padding: 80px 24px 96px;
+  }
+
+  .titulo {
+    font-size: 48px;
+  }
+}
