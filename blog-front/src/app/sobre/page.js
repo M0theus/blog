@@ -55,7 +55,7 @@ export default function PaginaSobre() {
       <h2 className={styles.subtitulo}>Sobre o blog</h2>
       <p className={styles.texto}>
         O {site.nome} é onde eu escrevo sobre o que estou construindo e aprendendo: back-end,
-        front-end, DevOps e dados. O nome vem do <strong>DQL</strong> (Data Query Language), a parte
+        front-end, DevOps, dados e computação em geral. O nome vem do <strong>DQL</strong> (Data Query Language), a parte
         do SQL que faz consultas.
       </p>
 
