@@ -1,5 +1,6 @@
 using System.Text;
 using Blog.Api.Endpoints;
+using Blog.Application.Arquivo;
 using Blog.Application.Autenticacao;
 using Blog.Application.Busca;
 using Blog.Application.Editor;
@@ -43,6 +44,7 @@ builder.Services.AddScoped<ExcluirPost>();
 builder.Services.AddScoped<ObterPostPorSlug>();
 builder.Services.AddScoped<ListarPostsRecentes>();
 builder.Services.AddScoped<BuscarPosts>();
+builder.Services.AddScoped<MontarArquivo>();
 builder.Services.AddScoped<ObterDestaque>();
 builder.Services.AddScoped<RegistrarLeitura>();
 builder.Services.AddScoped<ListarTemas>();
@@ -108,6 +110,7 @@ app.MapAutenticacaoEndpoints();
 app.MapPostEndpoints();
 app.MapTemaEndpoints();
 app.MapBuscaEndpoints();
+app.MapArquivoEndpoints();
 app.MapPainelEndpoints();
 app.MapHealthChecks("/health");
 
