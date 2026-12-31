@@ -88,3 +88,10 @@
     font-size: 16px;
   }
 }
+
+.marca {
+  background: var(--terracota-fundo);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 2px;
+}

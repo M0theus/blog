@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { formatarDataCurta } from '@/lib/datas';
+import { marcarPalavras } from '@/lib/marcarPalavras';
 import styles from './ListaDePosts.module.css';
 
-export default function ListaDePosts({ posts, vazio }) {
+export default function ListaDePosts({ posts, vazio, palavras }) {
   if (posts.length === 0) {
     return <p className={styles.vazio}>{vazio}</p>;
   }
@@ -17,7 +18,15 @@ export default function ListaDePosts({ posts, vazio }) {
 
           <div className={styles.texto}>
             <Link href={`/posts/${post.slug}`} className={styles.titulo}>
-              {post.titulo}
+              {marcarPalavras(post.titulo, palavras).map((pedaco, i) =>
+                pedaco.marcado ? (
+                  <mark key={i} className={styles.marca}>
+                    {pedaco.texto}
+                  </mark>
+                ) : (
+                  pedaco.texto
+                ),
+              )}
             </Link>
             <p className={styles.linhaFina}>{post.linhaFina}</p>
           </div>
