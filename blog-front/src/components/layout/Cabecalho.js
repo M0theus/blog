@@ -11,7 +11,7 @@ export default function Cabecalho() {
         <Logo />
         <nav className={styles.navegacao} aria-label="Principal">
           <Link href="/arquivo">Arquivo</Link>
-          <Link href="/sobre" prefetch={false}>Sobre</Link>
+          <Link href="/sobre">Sobre</Link>
         </nav>
         <BuscaDoCabecalho />
         <BotaoTema />
