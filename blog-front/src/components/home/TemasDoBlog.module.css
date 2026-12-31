@@ -27,6 +27,12 @@
   background: var(--cartao);
   font-family: var(--fonte-codigo), monospace;
   font-size: 13px;
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.pilula:hover {
+  border-color: var(--terracota);
 }
 
 .numero {
@@ -94,4 +100,14 @@
 
 .resultado .direita {
   text-align: right;
+}
+
+.linkDoTema {
+  color: inherit;
+  text-decoration: none;
+}
+
+.linkDoTema:hover {
+  color: var(--terracota);
+  text-decoration: underline;
 }

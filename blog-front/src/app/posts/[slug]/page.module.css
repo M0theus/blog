@@ -45,6 +45,12 @@
   color: var(--terracota);
   padding: 4px 10px;
   border-radius: 4px;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.tag:hover {
+  text-decoration: underline;
 }
 
 @media (min-width: 1024px) {

@@ -1,4 +1,6 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { montarEnderecoDaBusca } from '@/app/busca/endereco';
 import AberturaDoPost from '@/components/post/AberturaDoPost';
 import ConteudoDoPost from '@/components/post/ConteudoDoPost';
 import RegistroDeLeitura from '@/components/post/RegistroDeLeitura';
@@ -73,8 +75,10 @@ export default async function PaginaDoPost({ params }) {
 
           <ul className={styles.tags} aria-label="Temas">
             {post.temas.map((tema) => (
-              <li key={tema.slug} className={styles.tag}>
-                #{tema.slug}
+              <li key={tema.slug}>
+                <Link href={montarEnderecoDaBusca({ tema: tema.slug })} className={styles.tag}>
+                  #{tema.slug}
+                </Link>
               </li>
             ))}
           </ul>
