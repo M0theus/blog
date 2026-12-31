@@ -152,6 +152,10 @@
   color: var(--legenda);
 }
 
+.parteDestaque .detalheDaParte {
+  color: var(--tinta-suave);
+}
+
 .legenda {
   margin-top: 16px;
   text-align: center;
