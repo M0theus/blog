@@ -10,7 +10,7 @@ export default function Cabecalho() {
       <div className={styles.conteudo}>
         <Logo />
         <nav className={styles.navegacao} aria-label="Principal">
-          <Link href="/arquivo" prefetch={false}>Arquivo</Link>
+          <Link href="/arquivo">Arquivo</Link>
           <Link href="/sobre" prefetch={false}>Sobre</Link>
         </nav>
         <BuscaDoCabecalho />
