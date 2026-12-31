@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { montarEnderecoDaBusca } from '@/app/busca/endereco';
 import styles from './TemasDoBlog.module.css';
 
 export default function TemasDoBlog({ temas }) {
@@ -8,10 +10,14 @@ export default function TemasDoBlog({ temas }) {
       <div className={styles.faixa}>
         <span className={styles.rotulo}>TEMAS</span>
         {temas.map((tema) => (
-          <span key={tema.slug} className={styles.pilula}>
+          <Link
+            key={tema.slug}
+            href={montarEnderecoDaBusca({ tema: tema.slug })}
+            className={styles.pilula}
+          >
             {tema.slug}
             <span className={styles.numero}>{tema.posts}</span>
-          </span>
+          </Link>
         ))}
       </div>
 
@@ -32,7 +38,11 @@ export default function TemasDoBlog({ temas }) {
           <tbody>
             {temas.map((tema) => (
               <tr key={tema.slug}>
-                <th scope="row">{tema.slug}</th>
+                <th scope="row">
+                  <Link href={montarEnderecoDaBusca({ tema: tema.slug })} className={styles.linkDoTema}>
+                    {tema.slug}
+                  </Link>
+                </th>
                 <td className={styles.direita}>{tema.posts}</td>
               </tr>
             ))}
