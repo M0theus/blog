@@ -2,7 +2,7 @@
 
 Blog de computação e tecnologia.
 
-O nome vem do DQL (Data Query Language), a parte do SQL que faz consultas: no blog, o leitor **consulta** os posts por uma barra em formato SQL.
+O nome vem do DQL (Data Query Language), a parte do SQL que faz consultas. A referência aparece nos detalhes do visual, como a tabela de temas no formato de um `GROUP BY`.
 
 O projeto também é um portfólio para praticar front-end, back-end, DevOps e dados.
 
@@ -32,6 +32,7 @@ blog/
 | `GET` | `/posts/{slug}` | Um post publicado completo, com o texto em markdown. `404` para rascunho ou slug inexistente |
 | `POST` | `/posts/{slug}/leituras` | Registra uma leitura, sem nenhum dado do leitor. `204` ou `404` |
 | `GET` | `/temas` | Os temas com pelo menos um post publicado e a contagem de cada um |
+| `GET` | `/busca?q=docker&tema=devops` | Busca nos posts publicados pelo título e/ou pelo tema. Devolve `{ total, posts }` |
 | `POST` | `/auth/login` | Recebe `email` e `senha`. `200` com o token JWT, `401` sem dizer o motivo, `429` acima de 5 tentativas por minuto |
 
 ### Rotas do painel
@@ -55,11 +56,21 @@ Todas **exigem token** (`Authorization: Bearer`): sem token válido, `401`. O Au
 | Página | Quem acessa | Cache |
 | --- | --- | --- |
 | `/` | Todos | 5 minutos (ISR) |
+| `/busca` | Todos. Fora do Google (`noindex`) | 5 minutos por combinação de busca |
 | `/posts/{slug}` | Todos | 5 minutos (ISR) |
 | `/entrar` | Quem escreve no blog. Fora do Google (`noindex`) | Nenhum |
 | `/painel` | Só com sessão. Fora do Google (`noindex`) | Nenhum: cada pessoa vê uma lista diferente |
 | `/painel/posts/novo` | Só com sessão | Nenhum |
 | `/painel/posts/{id}/editar` | Só com sessão, e só o dono ou o Admin | Nenhum |
+
+## Busca
+
+- **O que procura:** palavras no **título** e/ou um **tema**. O tema vale tanto o principal quanto as tags do fim do post.
+- **Acentos e maiúsculas são ignorados:** "publicacao" encontra "Publicação". O texto digitado perde os acentos no C#, e o título, no PostgreSQL, com a extensão `unaccent` (migration `AtivaUnaccent`).
+- **Várias palavras:** todas precisam estar no título.
+- **Limites:** texto de até 100 caracteres, no máximo 5 palavras e 50 resultados. A resposta traz o `total`, então a página mostra "Mostrando 50 de 73" quando passa do limite.
+- **Segurança:** os valores vão ao banco como parâmetros, nunca colados no SQL. `%` e `_` são escapados no `ILIKE`, e um tema com formato inválido devolve uma lista vazia sem consultar o banco.
+- **Onde aparece:** a página `/busca` (o estado fica na URL, então o link pode ser compartilhado), o campo do cabeçalho (atalho `/`, lupa no celular), os temas da Home e as tags no fim de cada post.
 
 ## Editor de posts
 
