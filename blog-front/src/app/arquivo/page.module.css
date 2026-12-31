@@ -1,0 +1,149 @@
+.pagina {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px 72px;
+}
+
+.titulo {
+  font-family: var(--fonte-titulo), serif;
+  font-weight: 700;
+  font-size: 36px;
+  color: var(--tinta);
+  margin: 0;
+}
+
+.resumo {
+  margin: 8px 0 0;
+  font-family: var(--fonte-codigo), monospace;
+  font-size: var(--texto-legenda);
+  color: var(--tinta-suave);
+}
+
+.buscar {
+  color: var(--terracota);
+}
+
+.corpo {
+  margin-top: 28px;
+}
+
+.rotuloIndice {
+  display: none;
+}
+
+.listaDeAnos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.linkDoAno {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  font-family: var(--fonte-codigo), monospace;
+  font-size: 14px;
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.linkDoAno:hover {
+  border-color: var(--terracota);
+}
+
+.contagem {
+  color: var(--terracota);
+}
+
+.anos {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.ano {
+  scroll-margin-top: 24px;
+}
+
+.cabecalhoDoAno {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--tinta);
+}
+
+.numeroDoAno {
+  font-family: var(--fonte-titulo), serif;
+  font-weight: 700;
+  font-size: 30px;
+  color: var(--tinta);
+  margin: 0;
+}
+
+.contagemDoAno {
+  font-family: var(--fonte-codigo), monospace;
+  font-size: var(--texto-meta);
+  color: var(--legenda);
+}
+
+@media (min-width: 1024px) {
+  .pagina {
+    padding: 56px 40px 96px;
+  }
+
+  .titulo {
+    font-size: 52px;
+  }
+
+  .corpo {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 56px;
+    align-items: start;
+    margin-top: 48px;
+  }
+
+  .indice {
+    position: sticky;
+    top: 24px;
+  }
+
+  .rotuloIndice {
+    display: block;
+    margin: 0 0 12px;
+    font-family: var(--fonte-codigo), monospace;
+    font-size: var(--texto-meta);
+    letter-spacing: 0.08em;
+    color: var(--legenda);
+  }
+
+  .listaDeAnos {
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+  }
+
+  .linkDoAno {
+    justify-content: space-between;
+    width: 100%;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 6px;
+  }
+
+  .linkDoAno:hover {
+    background: var(--afundado);
+  }
+
+  .numeroDoAno {
+    font-size: 40px;
+  }
+}
