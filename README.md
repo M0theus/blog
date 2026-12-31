@@ -2,9 +2,31 @@
 
 Blog de computação e tecnologia.
 
+**No ar:** [dql-tech.vercel.app](https://dql-tech.vercel.app/) · **Versão:** 1.0.0
+
+![Página inicial do DQL Tech](docs/capa.png)
+
 O nome vem do DQL (Data Query Language), a parte do SQL que faz consultas. A referência aparece nos detalhes do visual, como a tabela de temas no formato de um `GROUP BY`.
 
 O projeto também é um portfólio para praticar front-end, back-end, DevOps e dados.
+
+## O que o blog faz
+
+- **Para quem lê:** Home com a edição da semana, posts com sumário e blocos de código, Arquivo por ano, busca por título e tema (sem acento e sem maiúscula), tema claro e escuro, página Sobre.
+- **Para quem escreve:** painel com login, editor em markdown com prévia fiel, rascunho, publicar, despublicar, destaque e exclusão. O site público mostra as mudanças na hora.
+- **Para quem mantém:** deploy automático a cada merge, migrations aplicadas pelo pipeline, testes da camada de aplicação e tudo em planos gratuitos.
+
+## Decisões técnicas
+
+| Decisão | Por quê |
+| --- | --- |
+| **BFF com Next.js** | O navegador nunca fala com a API nem vê o token. O servidor do Next chama a API e guarda o JWT num cookie `httpOnly` |
+| **ISR + `updateTag`** | As páginas públicas ficam 5 minutos em cache, então o leitor quase nunca espera a API gratuita acordar. Publicar algo pelo painel limpa o cache na hora |
+| **API em camadas** | Domain, Application, Infrastructure e Api. As regras (slug, dono do post, destaque) ficam na Application e são testadas sem banco |
+| **Slug fixo depois da 1ª publicação** | Links compartilhados nunca quebram, mesmo se o título mudar |
+| **Destaque com índice único parcial** | O PostgreSQL garante que só exista um destaque. A troca acontece numa transação |
+| **Busca com `unaccent` + `ILIKE`** | Simples para quem lê e suficiente para o tamanho do blog. Valores sempre como parâmetros, com `%` e `_` escapados |
+| **Markdown com `rehype-sanitize`** | A página pública e a prévia usam o mesmo componente, e o HTML do texto é limpo antes de chegar à tela |
 
 ## Stack
 
@@ -18,8 +40,9 @@ O projeto também é um portfólio para praticar front-end, back-end, DevOps e d
 
 ```
 blog/
-├── blog-back/    API em .NET (Domain, Application, Infra, Web)
-└── blog-front/   site em Next.js
+├── blog-back/    API em .NET (Domain, Application, Infrastructure, Api)
+├── blog-front/   site em Next.js
+└── docs/         imagens do README
 ```
 
 ## Rotas da API
@@ -32,6 +55,7 @@ blog/
 | `GET` | `/posts/{slug}` | Um post publicado completo, com o texto em markdown. `404` para rascunho ou slug inexistente |
 | `POST` | `/posts/{slug}/leituras` | Registra uma leitura, sem nenhum dado do leitor. `204` ou `404` |
 | `GET` | `/temas` | Os temas com pelo menos um post publicado e a contagem de cada um |
+| `GET` | `/arquivo` | Todos os posts publicados agrupados por ano (no fuso de Fortaleza). Devolve `{ total, anos }` |
 | `GET` | `/busca?q=docker&tema=devops` | Busca nos posts publicados pelo título e/ou pelo tema. Devolve `{ total, posts }` |
 | `POST` | `/auth/login` | Recebe `email` e `senha`. `200` com o token JWT, `401` sem dizer o motivo, `429` acima de 5 tentativas por minuto |
 
@@ -56,6 +80,8 @@ Todas **exigem token** (`Authorization: Bearer`): sem token válido, `401`. O Au
 | Página | Quem acessa | Cache |
 | --- | --- | --- |
 | `/` | Todos | 5 minutos (ISR) |
+| `/arquivo` | Todos | 5 minutos (ISR) |
+| `/sobre` | Todos | Estática |
 | `/busca` | Todos. Fora do Google (`noindex`) | 5 minutos por combinação de busca |
 | `/posts/{slug}` | Todos | 5 minutos (ISR) |
 | `/entrar` | Quem escreve no blog. Fora do Google (`noindex`) | Nenhum |
@@ -63,10 +89,21 @@ Todas **exigem token** (`Authorization: Bearer`): sem token válido, `401`. O Au
 | `/painel/posts/novo` | Só com sessão | Nenhum |
 | `/painel/posts/{id}/editar` | Só com sessão, e só o dono ou o Admin | Nenhum |
 
+Endereços que não existem caem numa 404 própria, com busca e posts recentes. Um erro inesperado mostra uma página no visual do blog, com "Tentar de novo".
+
+Todas as respostas do site levam cabeçalhos de segurança: `X-Frame-Options: DENY` (ninguém abre o blog num `<iframe>`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` e uma `Permissions-Policy` que desliga câmera, microfone e localização.
+
+## SEO e compartilhamento
+
+- `/sitemap.xml` com todas as páginas e posts, atualizado junto com o cache dos posts.
+- `/robots.txt` libera o site e bloqueia `/painel`, `/entrar`, `/busca` e `/api/`.
+- Cada post tem uma imagem de compartilhamento (1200×630) gerada pelo Next.js com o título, o tema e o autor.
+- O endereço público vem da variável `SITE_URL` (na Vercel, `https://dql-tech.vercel.app`). Sem ela, vale o domínio de produção que a própria Vercel informa e, no computador, `http://localhost:3000`.
+
 ## Busca
 
 - **O que procura:** palavras no **título** e/ou um **tema**. O tema vale tanto o principal quanto as tags do fim do post.
-- **Acentos e maiúsculas são ignorados:** "publicacao" encontra "Publicação". O texto digitado perde os acentos no C#, e o título, no PostgreSQL, com a extensão `unaccent` (migration `AtivaUnaccent`).
+- **Acentos e maiúsculas são ignorados:** "publicacao" encontra "Publicação". O texto digitado perde os acentos no C#, e o título, no PostgreSQL, com a extensão `unaccent` (migration `Unaccent`).
 - **Várias palavras:** todas precisam estar no título.
 - **Limites:** texto de até 100 caracteres, no máximo 5 palavras e 50 resultados. A resposta traz o `total`, então a página mostra "Mostrando 50 de 73" quando passa do limite.
 - **Segurança:** os valores vão ao banco como parâmetros, nunca colados no SQL. `%` e `_` são escapados no `ILIKE`, e um tema com formato inválido devolve uma lista vazia sem consultar o banco.
@@ -78,7 +115,7 @@ Todas **exigem token** (`Authorization: Bearer`): sem token válido, `401`. O Au
 - **Slug:** gerado do título, sem acento e pontuação (`Ação & Coração` → `acao-coracao`). Repetido ganha `-2`, `-3`. `destaque` é reservado. Acompanha o título enquanto o post **nunca foi publicado**; depois da primeira publicação fica **fixo para sempre**, para não quebrar links.
 - **Data de publicação:** gravada na primeira publicação. Despublicar e publicar de novo não muda a data.
 - **Destaque:** um só post por vez, garantido por um índice único parcial no PostgreSQL. Despublicar ou excluir o destaque faz a Home mostrar o post mais recente.
-- **Tempo de leitura:** calculado pela API, cerca de 200 palavras por minuto.
+- **Tempo de leitura:** calculado pelo PostgreSQL numa coluna gerada, cerca de 200 palavras por minuto (no mínimo 1).
 - **Prévia:** usa os mesmos componentes da página pública, então mostra exatamente o que o leitor vai ver.
 - **Segurança do markdown:** o `react-markdown` ignora HTML escrito no texto, e o `rehype-sanitize` limpa o resultado de novo, na página pública e na prévia.
 - **Cache:** as páginas públicas ficam 5 minutos em cache, com a etiqueta `posts`. Publicar, despublicar, destacar, excluir ou salvar um post publicado chama `updateTag('posts')`, e o site mostra a mudança na hora.
@@ -206,6 +243,7 @@ Cada lugar só recebe o que usa. O deploy hook da Render não leva nenhum segred
 | Chave do JWT | `Jwt:Chave` | — | `Jwt__Chave` | — |
 | Deploy hook | — | `RENDER_DEPLOY_HOOK_URL` | — | — |
 | Endereço da API | `API_URL` | — | — | `API_URL` |
+| Endereço do site | `SITE_URL` | — | — | `SITE_URL` |
 
 - No .NET, `:` (user-secrets) vira `__` (dois underlines) em variável de ambiente.
 - A senha do autor e a chave do JWT de produção são diferentes das locais.
@@ -242,3 +280,12 @@ O mesmo tipo do commit e um nome curto, tudo em minúsculas, com hífens: `feat/
   - No back, os segredos ficam no `dotnet user-secrets`.
   - No front, ficam no `.env.local`.
   - As variáveis necessárias ficam documentadas, sem valores reais, nos arquivos `.env.example`.
+
+## Próximos passos
+
+- Autores convidados, com a página de cada autor (a tabela `usuarios` já tem os papéis e a `bio`).
+- "Carregar mais" na busca e no Arquivo quando passarem de 50 e 500 posts.
+- Upload de imagens nos posts.
+- Página de métricas: leituras por post e buscas mais feitas.
+- Domínio próprio (só trocar o `SITE_URL`).
+- Uma `Content-Security-Policy` completa, liberando um por um os scripts do Next, do tema e das fontes.
