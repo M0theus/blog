@@ -42,7 +42,7 @@ export async function generateMetadata({ params }) {
       tags: post.temas.map((tema) => tema.nome),
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title: post.titulo,
       description: post.linhaFina,
     },
